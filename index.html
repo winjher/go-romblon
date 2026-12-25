@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>GO Romblon</title>
+  <style id="nature-android-theme">
+    :root{
+      --green:#1e6b52;--green-d:#134736;--lavender:#0b5d9e;--lavender-d:#084170;--orange:#d97b1e;
+      --sand:#f2f7f5;--ink:#162420;--muted:#4d665f;--card:#ffffff;--line:#c9dfd8;--accent:#f2b705;
+      --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
+    }
+    @media (prefers-color-scheme:dark){
+      :root:not([data-theme="light"]){
+        --sand:#0c1714;--ink:#eaf4f1;--muted:#98b5ad;--card:#142420;--line:#243f38;
+        --green:#3ba886;--green-d:#226b53;--lavender:#4ea1e0;--orange:#f59e42;--accent:#f2c94c;
+      }
+    }
+    :root[data-theme="dark"]{
+      --sand:#0c1714;--ink:#eaf4f1;--muted:#98b5ad;--card:#142420;--line:#243f38;
+      --green:#3ba886;--green-d:#226b53;--lavender:#4ea1e0;--orange:#f59e42;--accent:#f2c94c;
+    }
+
+    *{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background-color:var(--sand);color:var(--ink);padding-top:var(--safe-t);padding-bottom:calc(var(--safe-b) + 95px);background-image:radial-gradient(circle at 2px 2px,rgba(11,93,158,.08) 1px,transparent 0);background-size:26px 26px}
+
+    header{background:linear-gradient(135deg,#084170 0%,#0b5d9e 45%,#1e6b52 100%);color:#fff;padding:26px 20px 22px;border-bottom-left-radius:28px;border-bottom-right-radius:28px;box-shadow:0 8px 24px rgba(11,93,158,.24);text-align:left;position:relative;overflow:hidden}
+    header h1{margin:0;font-size:1.5rem;font-weight:800;letter-spacing:-0.3px;color:#fff}
+    header p{margin:6px 0 0;font-size:.88rem;color:#e3f4ff;opacity:.95}
+
+    nav{display:flex;position:fixed;bottom:calc(16px + var(--safe-b));left:16px;right:16px;max-width:680px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.15);z-index:100;overflow:hidden;backdrop-filter:blur(10px)}
+    nav button{flex:1;padding:12px 2px;border:0;background:none;color:var(--muted);font-size:.74rem;font-weight:700;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s ease}
+    nav button.on{color:var(--green);background:rgba(11,93,158,.12);border-bottom-color:var(--lavender)}
+
+    main{padding:16px;max-width:720px;margin:0 auto}
+    .section{display:none}.section.on{display:block}
+    h2{font-size:1.15rem;margin:22px 0 10px;color:var(--green-d);display:flex;align-items:center;gap:8px}
+    h2::before{content:"🌊";font-size:1rem}
+
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .card,.tour,.hotel,form,.map-wrap{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 16px rgba(11,93,158,.06);transition:transform .2s ease,box-shadow .2s ease}
+    .card:hover,.tour:hover,.hotel:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(11,93,158,.14)}
+    .card .tag{font-size:1.6rem}
+    .card h3{margin:0;font-size:.95rem}
+    .card p{margin:0;font-size:.8rem;color:var(--muted);line-height:1.4}
+    .price{font-weight:800;color:var(--green);font-size:1.05rem;margin-top:auto}
+
+    .btn{background:linear-gradient(135deg,var(--lavender),var(--green));color:#fff;border:0;border-radius:14px;padding:12px 16px;font-size:.95rem;font-weight:700;cursor:pointer;width:100%;box-shadow:0 4px 14px rgba(11,93,158,.22);transition:transform .1s ease,box-shadow .1s ease}
+    .btn:active{transform:scale(0.98);box-shadow:none}
+    .btn.ghost{background:var(--card);color:var(--green);border:2px solid var(--lavender);box-shadow:none}
+    .btn.sm{width:auto;padding:8px 14px}
+
+    .tour h3{margin:0 0 4px;font-size:1rem}
+    .tour p{margin:0 0 8px;font-size:.88rem;color:var(--muted);line-height:1.45}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+    .addr{font-size:.82rem;color:var(--muted);margin-top:4px}
+
+    .pill{display:inline-block;font-size:.72rem;background:rgba(11,93,158,.12);border:1px solid var(--lavender);border-radius:999px;padding:3px 10px;margin:0 4px 4px 0;color:var(--lavender-d);font-weight:600}
+    .pill.good{background:rgba(30,107,82,.12);color:var(--green);border-color:var(--green)}
+
+    .hotel{overflow:hidden}
+    .hotel-img{height:110px;display:flex;align-items:center;justify-content:center;font-size:2.6rem;background:linear-gradient(135deg,#0b5d9e,#3ba886,#f2b705)}
+    .hotel-body{padding:0}
+    .hotel-body h3{margin:0 0 2px;font-size:1rem}
+    .hotel-body .area{font-size:.8rem;color:var(--muted);margin-bottom:6px}
+
+    .score{display:inline-block;background:var(--lavender);color:#fff;font-weight:700;border-radius:8px;padding:3px 8px;font-size:.85rem}
+    .score-l{font-size:.8rem;color:var(--muted);margin-left:6px}
+    .stars{color:var(--orange);font-size:.8rem}
+    .est-tag{font-size:.7rem;color:var(--muted)}
+
+    .sort{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+    .sort select{width:auto;padding:8px 10px;font-size:.9rem}
+
+    label{display:block;font-size:.8rem;font-weight:700;margin:12px 0 4px;color:var(--muted)}
+    input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;font-size:1rem;background:var(--sand);color:var(--ink)}
+
+    .checks{display:flex;flex-wrap:wrap;gap:8px}
+    .checks label{font-weight:500;color:var(--ink);margin:0;display:flex;align-items:center;gap:6px;background:var(--sand);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:.85rem}
+    .checks input{width:auto}
+
+    .est{background:linear-gradient(135deg,var(--lavender-d),var(--green-d));color:#fff;border-radius:16px;padding:16px;margin-top:14px;box-shadow:0 6px 18px rgba(0,0,0,.1)}
+    .est ul{list-style:none;margin:8px 0 0;padding:0;font-size:.88rem}
+    .est li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;opacity:.95}
+    .est .total{font-size:1.1rem;font-weight:700;border-top:1px solid rgba(255,255,255,.3);margin-top:8px;padding-top:8px}
+
+    .note{font-size:.78rem;color:var(--muted);margin-top:8px}
+    .msg{margin-top:12px;padding:12px;border-radius:12px;background:rgba(217,123,30,.12);color:var(--orange);border:1px solid var(--orange);font-size:.9rem;font-weight:600;display:none}
+    .cart{font-weight:700;color:var(--green);font-size:.9rem;background:rgba(30,107,82,.1);padding:8px 14px;border-radius:12px;display:inline-block}
+
+    .map-wrap{overflow:hidden}
+    .map-wrap iframe{width:100%;height:280px;border:0;display:block;min-height:280px;background:var(--sand)}
+    .map-info{padding:0}
+    .map-info h3{margin:0 0 2px;font-size:1rem}
+    .fare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+    .fare div{background:var(--sand);border:1px solid var(--line);border-radius:12px;padding:12px}
+    .fare b{display:block;font-size:1.15rem;color:var(--green)}
+    .fare span{font-size:.78rem;color:var(--muted)}
+    .ext{display:inline-block;margin-top:10px;font-size:.88rem;color:var(--lavender);font-weight:700;text-decoration:none}
+
+    .log{font-size:.78rem;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--line);word-break:break-word}
+
+    /* ---------- Chat ---------- */
+    .chat-fab{position:fixed;right:16px;bottom:calc(16px + var(--safe-b));width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--lavender));color:#fff;border:3px solid #fff;font-size:1.6rem;padding:0;box-shadow:0 6px 20px rgba(11,93,158,.35);cursor:pointer;z-index:50}
+    .chat-panel{position:fixed;right:16px;bottom:calc(84px + var(--safe-b));width:min(360px,calc(100vw - 32px));height:min(480px,70vh);background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 30px rgba(0,0,0,.15);display:none;flex-direction:column;overflow:hidden;z-index:50}
+    .chat-panel.open{display:flex}
+    .chat-head{background:linear-gradient(135deg,var(--lavender),var(--green));color:#fff;padding:14px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+    .chat-head button{width:auto;margin:0;padding:0 6px;background:none;border:0;color:#fff;font-size:1.2rem;cursor:pointer}
+    .chat-body{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--sand)}
+    .bubble{max-width:82%;padding:10px 14px;border-radius:16px;font-size:.92rem;line-height:1.4;white-space:pre-line}
+    .bubble.bot{background:var(--card);color:var(--ink);align-self:flex-start;border:1px solid var(--line)}
+    .bubble.me{background:var(--lavender);color:#fff;align-self:flex-end}
+    .actrow{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start}
+    .actrow button{width:auto;margin:0;padding:7px 12px;font-size:.8rem;font-weight:600;background:var(--green);color:#fff;border:0;border-radius:999px;cursor:pointer}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:var(--card);border-top:1px solid var(--line)}
+    .chips button{width:auto;margin:0;padding:6px 10px;font-size:.8rem;background:var(--card);color:var(--lavender);border:1px solid var(--lavender);border-radius:999px;cursor:pointer}
+    .chat-form{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line);background:var(--card)}
+    .chat-form input{flex:1;padding:10px;font-size:.95rem}
+    .chat-form button{width:auto;margin:0;padding:10px 14px;background:var(--green);color:#fff;border:0;border-radius:12px;font-weight:700;cursor:pointer}
+  </style>
+  <style id="romblon-theme">
+    /* Romblon palette: marble white, deep Sibuyan Sea blue, and emerald jungle green */
+    :root{--green:#1e6b52;--green-d:#134736;--sand:#f3f7fa;--ink:#13262c;--muted:#4d6b73;--card:#ffffff;--line:#c4dbe3;--accent:#e0b973}
+    @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sand:#0b171b;--ink:#e5f3f7;--muted:#97b5bd;--card:#12252b;--line:#22414a;--green:#3fb892;--green-d:#74d4b6;--accent:#e0b973}}
+    :root[data-theme="dark"]{--sand:#0b171b;--ink:#e5f3f7;--muted:#97b5bd;--card:#12252b;--line:#22414a;--green:#3fb892;--green-d:#74d4b6;--accent:#e0b973}
+
+    body{background-color:var(--sand);background-image:radial-gradient(circle at 1px 1px,rgba(11,93,158,.08) 1px,transparent 0);background-size:22px 22px;overflow-x:hidden}
+
+    header{background:linear-gradient(135deg,#073b66 0%,#0b5d9e 48%,#1e6b52 100%);position:relative;overflow:hidden;padding:44px 16px 22px;border-bottom:4px solid var(--accent);text-align:center}
+    header h1{font-family:Georgia,"Times New Roman",serif;font-size:1.5rem;letter-spacing:.5px;color:#fffdf5;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+    header p{color:#e0f4ff;opacity:1}
+
+    .bunting{position:absolute;top:0;left:0;right:0;height:40px;pointer-events:none}
+    .bunting::before{content:"";position:absolute;top:6px;left:0;right:0;border-top:2px solid rgba(255,245,200,.8);transform:rotate(-1deg)}
+    .bunting span{position:absolute;top:8px;width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:26px solid #e0b973;transform-origin:50% 0;animation:sway 3.5s ease-in-out infinite alternate}
+    .bunting span:nth-child(4n+2){border-top-color:#0b5d9e}
+    .bunting span:nth-child(4n+3){border-top-color:#268a68}
+    .bunting span:nth-child(4n+4){border-top-color:#f0f6f8}
+    @keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+
+    .deco{position:absolute;top:40px;font-size:2.4rem;opacity:.95;pointer-events:none;animation:bob 4s ease-in-out infinite}
+    .deco.l{left:12px;transform:rotate(-10deg)}
+    .deco.r{right:12px;transform:rotate(10deg);animation-delay:-2s}
+    @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+    nav{background:var(--card);border-bottom:3px solid var(--line)}
+    nav button{color:var(--muted)}
+    nav button.on{color:var(--green);border-bottom-color:var(--accent)}
+
+    h2{font-family:Georgia,"Times New Roman",serif;color:var(--green-d);display:flex;align-items:center;gap:8px}
+    h2::after{content:"";flex:1;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--accent),transparent)}
+
+    .btn{background:linear-gradient(135deg,#0b5d9e,#1e6b52);box-shadow:0 3px 0 #073b66;letter-spacing:.2px}
+    .btn:active{transform:translateY(2px);box-shadow:none}
+    .btn.ghost{background:var(--card);color:var(--green);border:2px solid var(--green);box-shadow:none}
+
+    .card,.tour,.hotel,form,.map-wrap{background:var(--card);border-color:var(--line);box-shadow:0 4px 0 rgba(7,59,102,.08)}
+    .tour{border-top:5px solid var(--accent)}
+    .card:hover,.hotel:hover,.tour:hover{transform:translateY(-2px);transition:transform .2s}
+    .hotel-img{background:linear-gradient(135deg,#0b5d9e 0%,#1e6b52 55%,#e0b973 100%)}
+    .price,.fare b{color:var(--green)}
+    .score{background:#0b5d9e}
+    .stars{color:#d99a00}
+    .pill{background:#e3f1f6;border-color:var(--line);color:#073b66}
+    .pill.good{color:var(--green);border-color:var(--green);background:#e3f3ec}
+    .est{background:linear-gradient(135deg,#073b66,#134736);border:2px solid var(--accent)}
+    .msg{background:#fff4d1;color:#6e4700;border:1px solid var(--accent)}
+    .cart{color:var(--green)}
+    .chips button,.chat-form button,.actrow button{background:var(--green);color:#fff}
+    .chips button{background:var(--card);color:var(--green);border-color:var(--green)}
+    .bubble.me{background:#0b5d9e}
+    .chat-head{background:linear-gradient(135deg,#073b66,#1e6b52)}
+    .chat-fab{background:linear-gradient(135deg,#e0b973,#0b5d9e);border:3px solid #fff;box-shadow:0 4px 14px rgba(7,59,102,.4)}
+
+    @media (prefers-reduced-motion:reduce){
+      .bunting span,.deco{display:none;animation:none}
+    }
+  </style>
+  <style id="footer-legal">
+    .site-footer{margin-top:28px;padding:22px 16px calc(28px + var(--safe-b));background:linear-gradient(135deg,#073b66,#134736);color:#e6f4f7;text-align:center;font-size:.86rem}
+    .site-footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+    .foot-brand{font-weight:700;font-size:1rem;margin-bottom:6px}
+    .foot-line,.foot-links{margin:6px 0}
+    .foot-copy{margin-top:12px;opacity:.85;font-size:.78rem}
+    .legal-modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:60}
+    .legal-modal.open{display:flex}
+    .legal-box{background:var(--card);color:var(--ink);border-radius:14px;max-width:560px;width:100%;max-height:80vh;display:flex;flex-direction:column;overflow:hidden}
+    .legal-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--green);color:#fff;font-weight:600}
+    .legal-head button{background:none;border:0;color:#fff;font-size:1.2rem;cursor:pointer;width:auto;margin:0;padding:0 4px}
+    .legal-body{padding:16px;overflow-y:auto;font-size:.9rem;line-height:1.5}
+    .legal-body h4{margin:14px 0 4px;color:var(--green-d)}
+    .legal-body p{margin:0}
+  </style>
+  <style id="top-actions">
+    .top-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+    .top-actions button,.top-actions a{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;font-size:.85rem;font-weight:700;text-decoration:none;cursor:pointer;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.45)}
+    .top-actions .fb{background:#1877f2;border-color:#1877f2}
+    #searchBox{margin:12px 16px 0;display:none}
+    #siteSearch{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1rem}
+    #searchResults{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+    .search-hit{width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+    .search-hit small{display:block;color:var(--muted);font-size:.75rem;margin-top:2px}
+  </style>
+
+<style id="burger-menu">
+  .burger,.drawer,.drawer-overlay{display:none}
+  @media (max-width:700px){
+    nav{display:none}
+    body{padding-bottom:calc(var(--safe-b) + 90px)}
+
+    .burger{
+      display:flex;align-items:center;justify-content:center;
+      position:fixed;left:12px;top:calc(8px + var(--safe-t));z-index:120;
+      width:42px;height:42px;padding:0;margin:0;border-radius:14px;
+      border:1px solid rgba(255,255,255,.55);
+      background:rgba(0,0,0,.28);color:#fff;
+      font-size:1.35rem;line-height:1;cursor:pointer;
+      backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.25);
+    }
+
+    .drawer-overlay{
+      display:block;position:fixed;inset:0;z-index:125;
+      background:rgba(0,0,0,.45);opacity:0;pointer-events:none;
+      transition:opacity .25s ease;
+    }
+    .drawer{
+      display:flex;flex-direction:column;
+      position:fixed;top:0;bottom:0;left:0;z-index:130;
+      width:min(280px,82vw);
+      padding:calc(16px + var(--safe-t)) 14px calc(16px + var(--safe-b));
+      background:var(--card);color:var(--ink);
+      border-right:1px solid var(--line);
+      border-radius:0 24px 24px 0;
+      box-shadow:8px 0 30px rgba(0,0,0,.25);
+      transform:translateX(-105%);transition:transform .25s ease;
+      overflow-y:auto;
+    }
+    body.menu-open .drawer{transform:translateX(0)}
+    body.menu-open .drawer-overlay{opacity:1;pointer-events:auto}
+
+    .drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .drawer-head b{font-size:1.1rem;color:var(--green-d)}
+    .drawer-close{
+      width:36px;height:36px;margin:0;padding:0;border-radius:50%;
+      border:1px solid var(--line);background:var(--sand);color:var(--ink);
+      font-size:1.1rem;cursor:pointer;
+    }
+    .drawer-links{display:flex;flex-direction:column;gap:6px}
+    .drawer-links button{
+      display:flex;align-items:center;gap:10px;width:100%;
+      padding:13px 14px;margin:0;border:0;border-radius:14px;
+      background:none;color:var(--ink);
+      font-size:1rem;font-weight:700;text-align:left;cursor:pointer;
+    }
+    .drawer-links button.on{background:rgba(11,93,158,.15);color:var(--green)}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bunting" aria-hidden="true">
+    <span style="left:2%"></span><span style="left:9%"></span><span style="left:16%"></span><span style="left:23%"></span>
+    <span style="left:30%"></span><span style="left:37%"></span><span style="left:44%"></span><span style="left:51%"></span>
+    <span style="left:58%"></span><span style="left:65%"></span><span style="left:72%"></span><span style="left:79%"></span>
+    <span style="left:86%"></span><span style="left:93%"></span>
+  </div>
+  <span class="deco l" aria-hidden="true">🪨</span>
+  <span class="deco r" aria-hidden="true">🏝️</span>
+  <h1>GO Romblon</h1>
+  <p>Marble capital, Bonbon Beach, Cresta de Gallo, Mt. Guiting-Guiting, hotels and ferries</p>
+  <div class="top-actions">
+    <button type="button" onclick="toggleSearch()">🔍 Search</button>
+    <a href="ferry-vehicle-registration.html">🎫 Ferry Registration</a>
+    <a href="go_social.html">📸 Moments</a>
+    <a class="fb" href="https://www.facebook.com/share/1A73qC9r1S/" target="_blank" rel="noopener">👍 Like us on Facebook</a>
+  </div>
+</header>
+
+<div id="searchBox">
+  <input id="siteSearch" type="search" placeholder="Search tours, hotels, shops, agencies, ferries…" oninput="runSiteSearch()" aria-label="Search">
+  <div id="searchResults"></div>
+</div>
+
+<nav>
+  <button type="button" class="on" data-tab="park" onclick="showTab('park')">🌿 Tours</button>
+  <button type="button" data-tab="stay" onclick="showTab('stay')">🏨 Stay</button>
+  <button type="button" data-tab="shop" onclick="showTab('shop')">🛍️ Shop</button>
+  <button type="button" data-tab="ride" onclick="showTab('ride')">🚐 Ride</button>
+  <button type="button" data-tab="agency" onclick="showTab('agency')">🧳 Agencies</button>
+  <button type="button" data-tab="ferry" onclick="showTab('ferry')">🚢 Ferries</button>
+  <button type="button" data-tab="map" onclick="showTab('map')">🗺️ Map</button>
+  <button type="button" data-tab="portal" onclick="showTab('portal')">👤 Portal</button>
+</nav>
+<button type="button" class="burger" id="burgerBtn"
+        aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
+
+<div class="drawer-overlay" id="drawerOverlay" onclick="toggleMenu(false)"></div>
+
+<aside class="drawer" id="drawer" aria-label="Main menu">
+  <div class="drawer-head">
+    <b>GO Romblon</b>
+    <button type="button" class="drawer-close" aria-label="Close menu" onclick="toggleMenu(false)">✕</button>
+  </div>
+  <div class="drawer-links" id="drawerLinks"></div>
+</aside>
+
+<main>
+  <!-- SAFETY ALERT BANNER -->
+  <div id="safetyAlertBanner" style="display:none;background:linear-gradient(135deg,#d32f2f,#f57c00);color:#fff;padding:14px 16px;border-radius:16px;margin-bottom:16px;box-shadow:0 4px 16px rgba(211,47,47,.3)">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="font-size:1.8rem">🚨</span>
+      <div>
+        <h3 id="alertTitle" style="margin:0;font-size:1rem">PAGASA Typhoon Advisory</h3>
+        <p id="alertDesc" style="margin:4px 0 0;font-size:0.85rem;opacity:0.95"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOP -->
+  <section id="shop" class="section">
+    <h2>Shop</h2>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap">
+      <div class="cart" id="cartCount">Cart: 0 items</div>
+      <button type="button" class="btn sm ghost" onclick="openCartModal()">🛒 View Cart</button>
+    </div>
+
+    <div class="sort" style="margin-bottom:12px">
+      <select id="sellerFilter" aria-label="Filter by seller" onchange="renderShop()">
+        <option value="">All marketplaces &amp; sellers</option>
+      </select>
+    </div>
+
+    <div class="grid" id="products"></div>
+
+    <!-- AD BANNER SLOT -->
+    <div class="ad-banner" style="background:linear-gradient(135deg,rgba(11,93,158,.14),rgba(30,107,82,.14));border:2px dashed var(--lavender);border-radius:18px;padding:14px;margin:16px 0;text-align:center">
+      <div style="font-size:0.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Sponsored Ad · Partner Showcase</div>
+      <h3 style="margin:0 0 4px;font-size:0.95rem;color:var(--green-d)">🪨 Support Authentic Romblon Marble Artisans</h3>
+      <p class="note" style="margin:0 0 8px">Handcrafted marble souvenirs, carvings and island delicacies.</p>
+      <a href="#" class="ext" style="font-size:0.82rem;font-weight:700">Learn More &amp; Explore Partner Offers ↗</a>
+    </div>
+
+    <h2>Sell your products</h2>
+    <p class="note" style="margin-top:0">Free for registered sellers. Your listing goes live after we verify your business permit.</p>
+    <div class="tour">
+      <h3>Open your shop on LepVision</h3>
+      <p>Add products with a photo, price and stock count. Only verified sellers are listed.</p>
+      <button type="button" class="btn" id="sellBtn" onclick="toggleSeller()">＋ Register &amp; add a product</button>
+    </div>
+
+    <form id="sellForm" style="display:none" onsubmit="return false">
+      <h2 style="margin-top:0">Seller registration</h2>
+      <p class="note" style="margin-top:0">Fields marked * are required.</p>
+
+      <label for="sName">Your full name *</label>
+      <input id="sName">
+      <label for="sShop">Shop / business name *</label>
+      <input id="sShop">
+      <label for="sPermit">Business permit or DTI number *</label>
+      <input id="sPermit">
+      <label for="sEmail">Email *</label>
+      <input id="sEmail" type="email">
+      <label for="sPhone">Phone / WhatsApp / Viber</label>
+      <input id="sPhone">
+
+      <h2>Your product</h2>
+      <label for="sProduct">Product name *</label>
+      <input id="sProduct">
+      <label for="sCategory">Category</label>
+      <select id="sCategory">
+        <option>Marble crafts</option><option>Food &amp; snacks</option><option>Handicraft</option>
+        <option>Souvenirs</option><option>Clothing &amp; bags</option><option>Other</option>
+      </select>
+      <label for="sPrice">Price (PHP) *</label>
+      <input id="sPrice" type="number" min="0">
+      <label for="sStock">Stock available</label>
+      <input id="sStock" type="number" min="0">
+      <label for="sPhoto">Photo link (optional)</label>
+      <input id="sPhoto" placeholder="https://...">
+      <label for="sDesc">Description</label>
+      <textarea id="sDesc" rows="3"></textarea>
+
+      <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;color:var(--ink)">
+        <input type="checkbox" id="sConfirm" style="width:auto;margin-top:3px"> I confirm I am the owner or an authorized seller of this business, and the product details are accurate.
+      </label>
+
+      <button type="button" class="btn" style="margin-top:14px" onclick="submitProduct()">Submit for verification</button>
+      <div class="msg" id="sMsg"></div>
+    </form>
+
+    <h2>Seller Portal (Login &amp; Manage)</h2>
+    <div class="tour" style="margin-top:12px">
+      <h3 id="portalHeading">Registered Seller Login</h3>
+      <p id="portalDesc">Log in with your shop name or registered email to edit your marketplace items.</p>
+      <button type="button" class="btn ghost sm" id="sellerLoginToggleBtn" onclick="toggleSellerLogin()">🔒 Seller Login</button>
+    </div>
+
+    <form id="sellerLoginForm" style="display:none" onsubmit="return false">
+      <h2 style="margin-top:0">Seller Login</h2>
+      <label for="loginShop">Shop name or registered email</label>
+      <input id="loginShop" placeholder="e.g. Romblon Marble Works">
+      <button type="button" class="btn" style="margin-top:10px" onclick="loginSeller()">Log In</button>
+      <div class="msg" id="loginMsg"></div>
+    </form>
+
+    <div id="sellerDashboard" style="display:none">
+      <h3 id="dashShopTitle"></h3>
+
+      <div class="tour" style="margin-top:12px">
+        <h3>Your analytics</h3>
+        <div class="fare">
+          <div><b id="analyticsRevenue">PHP 0</b><span>Sales from orders</span></div>
+          <div><b id="analyticsOrders">0</b><span>Orders with your items</span></div>
+        </div>
+        <p class="note">Products listed: <b id="analyticsProductsCount">0</b></p>
+      </div>
+
+      <p class="note">Modify your marketplace items below:</p>
+      <div id="dashProducts"></div>
+
+      <div class="tour" style="margin-top:14px">
+        <h3>Add new product to your marketplace</h3>
+        <label for="newProdName">Product name *</label>
+        <input id="newProdName">
+        <label for="newProdPrice">Price (PHP) *</label>
+        <input id="newProdPrice" type="number" min="0">
+        <label for="newProdPhoto">Photo link</label>
+        <input id="newProdPhoto" placeholder="https://...">
+        <label for="newProdDesc">Description</label>
+        <textarea id="newProdDesc" rows="2"></textarea>
+        <button type="button" class="btn sm" style="margin-top:10px" onclick="addDashProduct()">＋ Add Product</button>
+      </div>
+
+      <div class="tour" style="margin-top:14px">
+        <h3>Activity log</h3>
+        <div id="auditLogsList"></div>
+      </div>
+
+      <button type="button" class="btn ghost sm" style="margin-top:10px" onclick="logoutSeller()">Log out</button>
+    </div>
+
+    <p class="note">Products appear here once their sellers are verified.</p>
+  </section>
+
+  <!-- TOURS -->
+  <section id="park" class="section on">
+    <h2>Romblon Tours</h2>
+    <p class="note" style="margin-top:0">All experiences take place across Romblon Island, Tablas Island, and Sibuyan Island.</p>
+    <div id="tours"></div>
+
+    <!-- AD BANNER SLOT -->
+    <div class="ad-banner" style="background:linear-gradient(135deg,rgba(30,107,82,.14),rgba(224,185,115,.22));border:2px dashed var(--orange);border-radius:18px;padding:14px;margin:16px 0;text-align:center">
+      <div style="font-size:0.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Sponsored Ad · Featured Resort</div>
+      <h3 style="margin:0 0 4px;font-size:0.95rem;color:var(--green-d)">🏖️ Book Beachfront Stays &amp; Island Hopping</h3>
+      <p class="note" style="margin:0 0 8px">Special discounts for early bookings across Romblon, Tablas &amp; Sibuyan.</p>
+      <a href="#" class="ext" style="font-size:0.82rem;font-weight:700;color:var(--orange)">Claim Special Promo ↗</a>
+    </div>
+
+    <h2>Sample Romblon Itineraries</h2>
+    <p class="note" style="margin-top:0">Ready-made routes you can follow or adjust. Confirm ferry times and opening hours before you travel.</p>
+    <div class="sort" style="margin-bottom:12px">
+      <button type="button" class="btn sm" onclick="renderItinerary(3)">🗓️ 3-Day Romblon Island</button>
+      <button type="button" class="btn sm ghost" onclick="renderItinerary(4)">🗓️ 4-Day Three Islands</button>
+    </div>
+    <div id="itinBody"></div>
+
+    <h2>Plan &amp; book your trip</h2>
+    <form id="bookForm" onsubmit="return false">
+      <label for="name">Full name</label>
+      <input id="name" required>
+      <label for="email">Email</label>
+      <input id="email" type="email" required>
+      <label for="phone">Phone / WhatsApp / Viber</label>
+      <input id="phone">
+      <label for="pax">Group size (pax)</label>
+      <input id="pax" type="number" min="1" value="2" oninput="updateEstimate()">
+      <label for="start">Start date</label>
+      <input id="start" type="date">
+      <label for="days">Number of days</label>
+      <input id="days" type="number" min="1" value="1" oninput="updateEstimate()">
+      <label>Interests</label>
+      <div class="checks" id="interests"></div>
+      <label for="hotel">Hotel</label>
+      <select id="hotel" onchange="updateEstimate()"></select>
+      <label for="nights">Number of nights</label>
+      <input id="nights" type="number" min="0" value="0" oninput="updateEstimate()">
+      <label for="pickup">Pickup location</label>
+      <select id="pickup"></select>
+      <label for="notes">Special requests (dietary, accessibility, etc.)</label>
+      <textarea id="notes" rows="3"></textarea>
+
+      <div class="est" id="estBox">
+        <strong>Estimate</strong>
+        <ul id="estLines"></ul>
+        <div class="total" id="estTotal"></div>
+        <div class="note" style="color:#e0f4ff">Estimate only. Hotel rates are approximate and may change with dates and availability. Our consultant confirms the final itinerary and price within 24 hours.</div>
+      </div>
+
+      <button type="button" class="btn" style="margin-top:14px" onclick="submitInquiry()">Send inquiry</button>
+      <div class="msg" id="msg"></div>
+    </form>
+  </section>
+
+  <!-- STAY -->
+  <section id="stay" class="section">
+    <h2>Hotels in Romblon</h2>
+    <p class="note" style="margin-top:0">Estimated nightly rates in PHP, before taxes. Final price is confirmed when you book.</p>
+    <div class="sort">
+      <select id="areaFilter" aria-label="Filter by area" onchange="renderHotels()"></select>
+      <select id="sortBy" aria-label="Sort hotels" onchange="renderHotels()">
+        <option value="rating">Top rated</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+      </select>
+    </div>
+    <div id="hotels"></div>
+
+    <h2>Hotel owners</h2>
+    <div class="tour">
+      <h3>List your hotel on LepVision</h3>
+      <p>For registered hotel owners only. Your hotel appears in the list after we verify your registered address and business permit.</p>
+      <button type="button" class="btn" id="addHotelBtn" onclick="toggleRegister()">＋ Add your hotel</button>
+      <p class="note">Hotel owners can also sign in and edit their listing from the <b>👤 Portal</b> tab.</p>
+    </div>
+
+    <form id="regForm" style="display:none" onsubmit="return false">
+      <h2 style="margin-top:0">Owner registration</h2>
+      <p class="note" style="margin-top:0">Fields marked * are required. Use the exact address on your business permit.</p>
+
+      <label for="rOwner">Owner full name *</label>
+      <input id="rOwner">
+      <label for="rHotel">Hotel / business name *</label>
+      <input id="rHotel">
+      <label for="rAddress">Registered business address *</label>
+      <input id="rAddress" placeholder="Street, barangay, town, Romblon">
+      <label for="rTown">Town *</label>
+      <select id="rTown">
+        <option value="">Select town</option>
+        <option>Romblon Town</option><option>Odiongan</option><option>San Agustin</option>
+        <option>Looc</option><option>Alcantara</option><option>Cajidiocan</option>
+        <option>Magdiwang</option><option>San Fernando</option><option>Santa Fe</option>
+      </select>
+      <label for="rPermit">Business permit number *</label>
+      <input id="rPermit">
+      <label for="rEmail">Email *</label>
+      <input id="rEmail" type="email">
+      <label for="rPhone">Phone / WhatsApp / Viber</label>
+      <input id="rPhone">
+      <label for="rStars">Star rating</label>
+      <select id="rStars">
+        <option value="2">2 stars</option><option value="3">3 stars</option><option value="4">4 stars</option><option value="5">5 stars</option>
+      </select>
+      <label for="rRate">Starting nightly rate (PHP)</label>
+      <input id="rRate" type="number" min="0">
+      <label for="rRooms">Number of rooms</label>
+      <input id="rRooms" type="number" min="1">
+      <label for="rDesc">Short description</label>
+      <textarea id="rDesc" rows="3"></textarea>
+
+      <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;color:var(--ink)">
+        <input type="checkbox" id="rConfirm" style="width:auto;margin-top:3px"> I confirm I am the registered owner or an authorized representative of this business.
+      </label>
+
+      <button type="button" class="btn" style="margin-top:14px" onclick="submitHotelRegistration()">Submit for verification</button>
+      <div class="msg" id="regMsg"></div>
+    </form>
+  </section>
+
+  <!-- RIDE (door-to-door) -->
+  <section id="ride" class="section">
+    <h2>Door-to-door reservation</h2>
+    <p class="note" style="margin-top:0">We pick you up at your exact address and take you to your destination. Choose a private vehicle, or a shared trike or jeepney.</p>
+
+    <form id="rideForm" onsubmit="return false">
+      <label for="rName">Full name *</label>
+      <input id="rName">
+      <label for="rPhone2">Phone / WhatsApp / Viber *</label>
+      <input id="rPhone2">
+      <label for="rEmail2">Email</label>
+      <input id="rEmail2" type="email">
+      <label for="rPickupAddr">Exact pickup address *</label>
+      <input id="rPickupAddr" placeholder="House no., street, barangay, town">
+      <label for="rDest">Destination *</label>
+      <select id="rDest" onchange="updateRide()"></select>
+      <label for="rDate">Pickup date *</label>
+      <input id="rDate" type="date">
+      <label for="rTime">Pickup time *</label>
+      <input id="rTime" type="time">
+      <label for="rPax">Passengers *</label>
+      <input id="rPax" type="number" min="1" value="1" oninput="updateRide()">
+      <label for="rType">Ride type</label>
+      <select id="rType" onchange="updateRide()">
+        <option value="private">Private vehicle (door to door)</option>
+        <option value="trike">Shared trike (per person)</option>
+        <option value="jeep">Shared jeepney (per person)</option>
+      </select>
+      <label for="rTrip">Trip</label>
+      <select id="rTrip" onchange="updateRide()">
+        <option value="one">One way</option>
+        <option value="round">Round trip (same day)</option>
+      </select>
+      <label for="rNotes">Notes (luggage, child seat, accessibility)</label>
+      <textarea id="rNotes" rows="2"></textarea>
+
+      <div class="est">
+        <strong>Estimate</strong>
+        <ul id="rideLines"></ul>
+        <div class="total" id="rideTotal"></div>
+        <div class="note" style="color:#e0f4ff">Shared fares are estimates by distance. Private vehicles are charged as a day hire. Our team confirms the final price.</div>
+      </div>
+
+      <button type="button" class="btn" style="margin-top:14px" onclick="submitRide()">Reserve my ride</button>
+      <div class="msg" id="rideMsg"></div>
+    </form>
+
+    <h2 style="margin-top:28px">Driver Portal</h2>
+    <div class="tour">
+      <h3 id="driverPortalHead">Are you a driver?</h3>
+      <p id="driverPortalDesc">Register your vehicle. Registered drivers can view and accept passenger ride requests.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="driverActionBtns">
+        <button type="button" class="btn sm" onclick="toggleDriverReg()">🚗 Register as Driver</button>
+        <button type="button" class="btn ghost sm" onclick="toggleDriverLogin()">🔒 Driver Login</button>
+      </div>
+      <p class="note">Drivers can also sign in with the email code in the <b>👤 Portal</b> tab.</p>
+    </div>
+
+    <form id="driverRegForm" style="display:none" onsubmit="return false">
+      <h2 style="margin-top:0">Driver Registration</h2>
+      <label for="dName">Full Name *</label>
+      <input id="dName">
+      <label for="dPhone">Phone / WhatsApp / Viber *</label>
+      <input id="dPhone">
+      <label for="dEmail">Email *</label>
+      <input id="dEmail" type="email">
+      <label for="dVehicle">Vehicle Type &amp; Model *</label>
+      <input id="dVehicle" placeholder="e.g. Toyota Vios, Tricycle, Jeepney">
+      <label for="dPlate">Plate Number / Franchise No. *</label>
+      <input id="dPlate">
+      <label for="dLicense">Driver's License Number *</label>
+      <input id="dLicense">
+      <button type="button" class="btn" style="margin-top:14px" onclick="submitDriverReg()">Submit Driver Registration</button>
+      <div class="msg" id="dMsg"></div>
+    </form>
+
+    <form id="driverLoginForm" style="display:none" onsubmit="return false">
+      <h2 style="margin-top:0">Driver Login</h2>
+      <label for="dLoginQuery">Registered email or phone number</label>
+      <input id="dLoginQuery" placeholder="driver@email.com or phone">
+      <button type="button" class="btn" style="margin-top:10px" onclick="loginDriver()">Log In as Driver</button>
+      <div class="msg" id="dLoginMsg"></div>
+    </form>
+
+    <div id="driverDashboard" style="display:none">
+      <h3 id="driverDashTitle"></h3>
+      <p class="note">Passenger ride requests:</p>
+      <div id="driverRideRequests"></div>
+      <button type="button" class="btn ghost sm" style="margin-top:10px" onclick="logoutDriver()">Log out driver</button>
+    </div>
+
+    <h2 style="margin-top:28px">🚨 Safety &amp; PAGASA Typhoon Broadcast</h2>
+    <div class="tour" style="border-top:5px solid #d32f2f">
+      <h3>Emergency Safety Center</h3>
+      <p>PAGASA weather advisories and typhoon safety rules for Romblon travel and maritime transport.</p>
+      <div id="safetyStatus" style="margin:8px 0;font-weight:600;color:var(--green)">✅ Weather Normal: Safe for travel &amp; ferry trips.</div>
+      <button type="button" class="btn sm" style="background:#d32f2f" onclick="toggleSafetyBroadcast()">📢 Broadcast Typhoon Alert (Admin)</button>
+    </div>
+
+    <form id="safetyBroadcastForm" style="display:none" onsubmit="return false">
+      <h2 style="margin-top:0">Broadcast PAGASA Typhoon Warning</h2>
+      <label for="typhoonName">Typhoon Name *</label>
+      <input id="typhoonName" placeholder="e.g. Typhoon Kristine / Signal No. 2">
+      <label for="typhoonAdvice">Safety Instructions &amp; Advisory *</label>
+      <textarea id="typhoonAdvice" rows="3" placeholder="All ferry trips suspended. Passengers advised to stay indoors or seek designated evacuation shelters."></textarea>
+      <button type="button" class="btn" style="background:#d32f2f;margin-top:10px" onclick="sendTyphoonBroadcast()">📢 Notify All Registered Passengers</button>
+      <div class="msg" id="safetyMsg"></div>
+    </form>
+  </section>
+
+  <!-- FERRIES -->
+  <section id="ferry" class="section">
+    <h2>Romblon Ferry Schedules</h2>
+    <p class="note" style="margin-top:0">Check daily regular trips and special In-Season / Peak Season schedules across Romblon ports.</p>
+
+    <div class="sort" style="margin-bottom:12px">
+      <select id="ferryTypeFilter" aria-label="Filter by schedule type" onchange="renderFerries()">
+        <option value="">All schedules (Regular &amp; In-Season)</option>
+        <option value="Regular">Regular Schedule</option>
+        <option value="In-Season">In-Season / Peak Season</option>
+      </select>
+      <select id="portFilter" aria-label="Filter by port" onchange="renderFerries()">
+        <option value="">All ports</option>
+        <option>Romblon Port</option>
+        <option>Poctoy Port (Odiongan)</option>
+        <option>San Agustin Port</option>
+        <option>Ambulong Port (Sibuyan)</option>
+        <option>Batangas Port</option>
+        <option>Roxas Port (Mindoro)</option>
+      </select>
+    </div>
+
+    <div id="ferryList"></div>
+
+    <h2>Port Operators: Register Ferry Schedule</h2>
+    <div class="tour">
+      <h3>Add / Update Ferry Schedule</h3>
+      <p>Register regular daily trips or special In-Season schedules (e.g., Holy Week / Summer peak). Schedules appear after our team verifies them.</p>
+      <button type="button" class="btn sm" onclick="toggleFerryReg()">🚢 Add Ferry Schedule</button>
+      <p class="note">Ferry operators can also sign in with the email code in the <b>👤 Portal</b> tab.</p>
+    </div>
+
+    <form id="ferryRegForm" style="display:none" onsubmit="return false">
+      <h2 style="margin-top:0">Ferry Schedule Registration</h2>
+      <label for="fVessel">Vessel Name *</label>
+      <input id="fVessel" placeholder="e.g. Starlite Ferry / Montenegro / 2GO">
+      <label for="fRoute">Route *</label>
+      <input id="fRoute" placeholder="e.g. Batangas Port ⇄ Romblon Port">
+      <label for="fPort">Port *</label>
+      <select id="fPort">
+        <option>Romblon Port</option>
+        <option>Poctoy Port (Odiongan)</option>
+        <option>San Agustin Port</option>
+        <option>Ambulong Port (Sibuyan)</option>
+        <option>Batangas Port</option>
+        <option>Roxas Port (Mindoro)</option>
+      </select>
+      <label for="fSchedType">Schedule Type *</label>
+      <select id="fSchedType">
+        <option value="Regular">Regular Schedule (Daily)</option>
+        <option value="In-Season">In-Season / Peak Season (Holidays / Holy Week)</option>
+      </select>
+      <label for="fTime">Departure Time(s) *</label>
+      <input id="fTime" placeholder="e.g. 05:00 PM, 08:00 AM">
+      <label for="fDays">Days / Frequency *</label>
+      <input id="fDays" placeholder="e.g. Daily / Mon-Sun or Peak Season Only">
+      <label for="fFare">Estimated Fare (PHP) *</label>
+      <input id="fFare" type="number" min="0" placeholder="e.g. 950">
+      <button type="button" class="btn" style="margin-top:14px" onclick="submitFerrySchedule()">Register Ferry Schedule</button>
+      <div class="msg" id="fMsg"></div>
+    </form>
+  </section>
+
+  <!-- PORTAL SIGN-IN -->
+  <section id="portal" class="section">
+    <h2>Portal Sign In</h2>
+    <p class="note" style="margin-top:0">Sellers, hoteliers, drivers, riders and ferry operators sign in with their email. We send a 6-digit code to confirm it is yours. No password needed.</p>
+
+    <div id="portalSignedOut">
+      <form onsubmit="return false">
+        <label for="pRole">I am a</label>
+        <select id="pRole">
+          <option value="seller">Seller</option>
+          <option value="hotelier">Hotelier</option>
+          <option value="driver">Driver</option>
+          <option value="rider">Rider (passenger)</option>
+          <option value="agency">Travel &amp; tour agency</option>
+          <option value="ferry">Ferry operator</option>
+        </select>
+        <label for="pEmail">Email *</label>
+        <input id="pEmail" type="email" autocomplete="email">
+        <button type="button" class="btn" style="margin-top:12px" onclick="portalSendCode()">Send sign-in code</button>
+        <label for="pCode">6-digit code</label>
+        <input id="pCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+        <button type="button" class="btn ghost" style="margin-top:12px" onclick="portalVerify()">Verify and sign in</button>
+        <div class="msg" id="pMsg"></div>
+      </form>
+    </div>
+
+    <div id="portalSignedIn" style="display:none">
+      <div class="tour">
+        <h3 id="pWelcome"></h3>
+        <p class="note" id="pRoleLabel"></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn sm" id="pGoto">Open my dashboard</button>
+          <button type="button" class="btn ghost sm" onclick="portalSignOut()">Sign out</button>
+        </div>
+      </div>
+      <form onsubmit="return false">
+        <h2 style="margin-top:0">Edit profile</h2>
+        <label for="pName">Full name *</label>
+        <input id="pName">
+        <label for="pPhone">Phone / WhatsApp / Viber</label>
+        <input id="pPhone">
+        <div id="pExtra"></div>
+        <button type="button" class="btn" style="margin-top:14px" onclick="portalSaveProfile()">Save profile</button>
+        <div class="msg" id="pSaveMsg"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- AGENCIES -->
+  <section id="agency" class="section">
+    <h2>Travel &amp; Tour Agencies</h2>
+    <p class="note" style="margin-top:0">Pick an agency, send a booking request, and chat with them after they reply.</p>
+    <div id="agencyList"></div>
+
+    <form id="agencyBookForm" style="display:none" onsubmit="return false">
+      <h2 style="margin-top:0" id="abTitle">Booking request</h2>
+      <label for="abDate">Travel date *</label><input id="abDate" type="date">
+      <label for="abPax">Group size *</label><input id="abPax" type="number" min="1" value="2">
+      <label for="abDays">Number of days</label><input id="abDays" type="number" min="1" value="1">
+      <label for="abNotes">Package, places or special requests</label><textarea id="abNotes" rows="3"></textarea>
+      <button type="button" class="btn" style="margin-top:12px" onclick="submitAgencyBooking()">Send booking request</button>
+      <div class="msg" id="abMsg"></div>
+    </form>
+
+    <h2>My bookings</h2>
+    <div id="clientBookings"></div>
+
+    <h2>Agency owners</h2>
+    <div class="tour">
+      <h3 id="agPortalHead">List your travel &amp; tour agency</h3>
+      <p id="agPortalDesc">Register to receive booking requests from clients and approve them from your dashboard.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="agActionBtns">
+        <button type="button" class="btn sm" onclick="toggleAgencyReg()">＋ Register agency</button>
+        <button type="button" class="btn ghost sm" onclick="toggleAgencyLogin()">🔒 Agency login</button>
+      </div>
+    </div>
+
+    <form id="agencyRegForm" style="display:none" onsubmit="return false">
+      <h2 style="margin-top:0">Agency registration</h2>
+      <label for="agName">Agency name *</label><input id="agName" placeholder="e.g. Sibuyan &amp; Romblon Island Tours">
+      <label for="agOwner">Owner / manager name *</label><input id="agOwner">
+      <label for="agEmail">Email *</label><input id="agEmail" type="email">
+      <label for="agPhone">Phone / WhatsApp / Viber</label><input id="agPhone">
+      <label for="agPermit">DTI / DOT accreditation no. *</label><input id="agPermit">
+      <label for="agDesc">Short description</label><textarea id="agDesc" rows="3"></textarea>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;color:var(--ink)">
+        <input type="checkbox" id="agConfirm" style="width:auto;margin-top:3px"> I confirm I am the owner or an authorized representative of this agency.
+      </label>
+      <button type="button" class="btn" style="margin-top:12px" onclick="submitAgencyReg()">Register agency</button>
+      <div class="msg" id="agMsg"></div>
+    </form>
+
+    <form id="agencyLoginForm" style="display:none" onsubmit="return false">
+      <h2 style="margin-top:0">Agency login</h2>
+      <label for="agLoginQ">Registered agency email</label><input id="agLoginQ" type="email">
+      <button type="button" class="btn" style="margin-top:10px" onclick="loginAgency()">Log in</button>
+      <div class="msg" id="agLoginMsg"></div>
+    </form>
+
+    <div id="agencyDashboard" style="display:none">
+      <h3 id="agDashTitle"></h3>
+      <p class="note">Booking requests from clients:</p>
+      <div id="agDashBookings"></div>
+      <button type="button" class="btn ghost sm" style="margin-top:10px" onclick="logoutAgency()">Log out</button>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section id="map" class="section">
+    <h2>Find your way</h2>
+    <p class="note" style="margin-top:0">Pick a place to see its address on the map and the estimated fare per person.</p>
+
+    <label for="placeSelect">Place</label>
+    <select id="placeSelect" onchange="renderMapPlace()"></select>
+
+    <label for="kmOverride">Distance from Romblon Town center (km), optional</label>
+    <input id="kmOverride" type="number" min="0" step="0.5" placeholder="Leave blank to use the estimate" oninput="renderMapPlace()">
+
+    <div class="map-wrap" style="margin-top:12px">
+      <iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of the selected place"></iframe>
+      <div class="map-info">
+        <h3 id="mapName"></h3>
+        <div class="addr" id="mapAddr"></div>
+        <div class="addr" id="mapKm"></div>
+        <div class="fare">
+          <div><b id="trikeFare"></b><span>Trike per person</span></div>
+          <div><b id="jeepFare"></b><span>Jeepney per person</span></div>
+        </div>
+        <p class="note" id="fareNote"></p>
+        <a class="ext" id="mapLink" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+        <p class="note">If the map above is blank, use the link to open it in Google Maps.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="foot-brand">GO Romblon</div>
+  <div class="foot-line"><a href="https://www.facebook.com/share/1A73qC9r1S/" target="_blank" rel="noopener">👍 Like us on Facebook</a></div>
+  <div class="foot-line">📞 <a id="footPhone" href="#">Contact number</a> &nbsp;·&nbsp; ✉️ <a id="footEmail" href="#">Email</a></div>
+  <div class="foot-links">
+    <a href="#" onclick="openLegal('terms');return false;">Terms and Conditions</a> &nbsp;·&nbsp;
+    <a href="#" onclick="openLegal('privacy');return false;">Privacy Policy</a>
+  </div>
+  <div class="foot-copy">© <span id="footYear"></span> <a href="https://lepvisioncompany.vercel.app/">LepVision Company. All Rights Reserved.</a></div>
+</footer>
+
+<div class="legal-modal" id="legalModal" onclick="if(event.target===this)closeLegal()">
+  <div class="legal-box" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+    <div class="legal-head"><span id="legalTitle"></span><button type="button" onclick="closeLegal()" aria-label="Close">✕</button></div>
+    <div class="legal-body" id="legalBody"></div>
+  </div>
+</div>
+
+<div class="legal-modal" id="customerModal" onclick="if(event.target===this)closeCustomerModal()">
+  <div class="legal-box" role="dialog" aria-modal="true" aria-labelledby="customerModalTitle">
+    <div class="legal-head"><span id="customerModalTitle">Customer Sign Up / Login</span><button type="button" onclick="closeCustomerModal()" aria-label="Close">✕</button></div>
+    <div class="legal-body">
+      <p>Please sign up or log in to add items to your cart, place orders, or request agency bookings.</p>
+      <label for="custName">Full Name *</label>
+      <input id="custName" placeholder="Your name">
+      <label for="custEmail">Email *</label>
+      <input id="custEmail" type="email" placeholder="your@email.com">
+      <button type="button" class="btn" style="margin-top:14px" onclick="submitCustomerLogin()">Continue</button>
+    </div>
+  </div>
+</div>
+
+<div class="legal-modal" id="cartModal" onclick="if(event.target===this)closeCartModal()">
+  <div class="legal-box" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
+    <div class="legal-head"><span id="cartModalTitle">Your Shopping Cart</span><button type="button" onclick="closeCartModal()" aria-label="Close">✕</button></div>
+    <div class="legal-body" id="cartModalBody"></div>
+  </div>
+</div>
+
+<!-- Chat -->
+<button class="chat-fab" id="chatFab" type="button" aria-label="Open chat" onclick="toggleChat()">💬</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="GO Romblon assistant">
+  <div class="chat-head">
+    <span>GO Assistant</span>
+    <button type="button" onclick="toggleChat()" aria-label="Close chat">✕</button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chips" id="chatChips"></div>
+  <form class="chat-form" id="chatForm">
+    <input id="chatInput" aria-label="Ask about tours, fares, rides, agencies" placeholder="Ask about tours, fares, rides, agencies…" autocomplete="off">
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<!-- ============ MAIN SITE SCRIPT ============ -->
+<script>
+  /* ============ TABS ============ */
+  function showTab(tab) {
+    document.querySelectorAll('nav button').forEach(b =>
+      b.classList.toggle('on', b.getAttribute('data-tab') === tab));
+    document.querySelectorAll('.section').forEach(s =>
+      s.classList.toggle('on', s.id === tab));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ============ CONFIG ============ */
+  const CFG = {
+    COMPANY: 'GO Romblon',
+    CURRENCY: 'PHP',
+    ENDPOINT: 'https://script.google.com/macros/s/AKfycbz_82h5N5n9IlCBluKuSq887YjsQbuy4f_j7MaNdtYZYtiRhlXCAAMDt4yZz9pgNzgmSw/exec',
+    CONTACT_PHONE: '+63 932 881 1749',
+    CONTACT_EMAIL: 'hello@lepvision.com',
+    RATES: {
+      guide: 2200, permits: 150, bonbon: 500, cresta: 1200,
+      marble: 400, guiting: 1500, wifi: 200
+    },
+    FLEET: [
+      { label: 'Luxury MPV', min: 1, max: 5, daily: 8500 },
+      { label: 'Spacious Van', min: 6, max: 12, daily: 5800 },
+      { label: 'Compact Bus / Coaster', min: 13, max: 25, daily: 9200 },
+      { label: 'Full-Size Coach', min: 26, max: 49, daily: 14500 }
+    ],
+    PICKUPS: ['Romblon Port', 'Poctoy Port (Odiongan)', 'San Agustin Port', 'Tugdan Airport (Tablas)', 'Hotel', 'Residence', 'Other'],
+    FARE: {
+      trike: { perBlockKm: 3, pesos: 30 },
+      jeep:  { perBlockKm: 4, pesos: 20 }
+    }
+  };
+
+  /* ============ TOURS ============ */
+  const TOURS = [
+    { id: 'Bonbon Beach & Fort San Andres', icon: '🏖️', rate: 'bonbon',
+      desc: 'Walk the iconic powdery sandbar of Bonbon Beach and catch panoramic bay views from historic Fort San Andres.',
+      address: 'Romblon Town, Romblon', q: 'Bonbon Beach Romblon', km: 5 },
+    { id: 'Cresta de Gallo Island', icon: '🏝️', rate: 'cresta',
+      desc: 'Day trip to the pristine white-sand islet south of Sibuyan Island with turquoise waters and coral gardens.',
+      address: 'Sibuyan Island, Romblon', q: 'Cresta de Gallo Island Sibuyan Romblon', km: 45 },
+    { id: 'Marble Quarry & Artisan Tour', icon: '🪨', rate: 'marble',
+      desc: 'Visit historic marble quarries and watch local carvers sculpt world-class stone pieces in Romblon Town.',
+      address: 'Romblon Town, Romblon', q: 'Romblon Marble Shopping Center', km: 2 },
+    { id: 'Mt. Guiting-Guiting & Lambingan Falls', icon: '⛰️', rate: 'guiting',
+      desc: 'Explore Sibuyan’s lush rainforest trails, natural pools and views of the towering saw-toothed peak.',
+      address: 'Magdiwang / Cajidiocan, Sibuyan Island', q: 'Mt. Guiting-Guiting Natural Park Sibuyan', km: 40 }
+  ];
+
+  /* ============ HOTELS (estimated rates; replace with real partner data) ============ */
+  const HOTELS = [
+    { id: 'h1', name: 'Bonbon Cove Beach Resort', area: 'Romblon Town', stars: 3, rating: 8.7, reviews: 184,
+      price: 3400, icon: '🏖️', tags: ['Free cancellation', 'Beachfront', 'Breakfast included'],
+      desc: 'Quiet beachfront resort near Bonbon Beach with easy access to Romblon Town.',
+      address: 'Lonoc, Romblon Town, Romblon', q: 'Bonbon Beach Romblon', km: 5 },
+    { id: 'h2', name: 'Romblon Harbor Inn', area: 'Romblon Town', stars: 3, rating: 8.3, reviews: 129,
+      price: 2500, icon: '🏨', tags: ['Free Wi-Fi', 'Near port'],
+      desc: 'Convenient stay just minutes from Romblon Port and marble shops.',
+      address: 'Romblon Town, Romblon', q: 'Romblon Port', km: 1 },
+    { id: 'h3', name: 'Odiongan Bayfront Hotel', area: 'Odiongan', stars: 3, rating: 8.5, reviews: 162,
+      price: 2800, icon: '🌅', tags: ['Free Wi-Fi', 'Restaurant'],
+      desc: 'Central base on Tablas Island near Poctoy Port and sunset dining.',
+      address: 'Odiongan, Tablas Island, Romblon', q: 'Odiongan Romblon', km: 35 },
+    { id: 'h4', name: 'Looc Bay Eco Sanctuary', area: 'Looc', stars: 3, rating: 8.8, reviews: 98,
+      price: 3100, icon: '🐠', tags: ['Eco-friendly', 'Snorkeling'],
+      desc: 'Relaxed seaside stay near Looc Fish Sanctuary in southern Tablas.',
+      address: 'Looc, Tablas Island, Romblon', q: 'Looc Fish Sanctuary Romblon', km: 55 },
+    { id: 'h5', name: 'Sibuyan Mountain & Sea Lodge', area: 'Magdiwang', stars: 2, rating: 8.9, reviews: 115,
+      price: 2200, icon: '⛰️', tags: ['Tour desk', 'Free Wi-Fi'],
+      desc: 'Jump-off point for Mt. Guiting-Guiting treks and Cresta de Gallo boat trips.',
+      address: 'Magdiwang, Sibuyan Island, Romblon', q: 'Magdiwang Sibuyan Romblon', km: 38 },
+    { id: 'h6', name: 'San Agustin Sunset Villas', area: 'San Agustin', stars: 3, rating: 8.4, reviews: 76,
+      price: 2600, icon: '🛖', tags: ['Free cancellation', 'Beachfront'],
+      desc: 'Peaceful coastal cottages overlooking the strait to Romblon Island.',
+      address: 'San Agustin, Tablas Island, Romblon', q: 'San Agustin Romblon', km: 22 }
+  ];
+
+  const PLACES = [
+    ...TOURS.map(t => ({ ref: t, name: `${t.icon} ${t.id}`, type: 'Tour' })),
+    ...HOTELS.map(h => ({ ref: h, name: h.name, type: 'Hotel' }))
+  ];
+  function placeIndex(obj) { return PLACES.findIndex(p => p.ref === obj); }
+
+  /* ============ STATE ============ */
+  const store = {
+    get(key, fallback) {
+      try { const v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); }
+      catch (e) { return fallback; }
+    },
+    set(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+  };
+
+  let cartItems = store.get('romblon_cart', []);
+  let currentCustomer = store.get('romblon_current_customer', null);
+  let currentSeller = store.get('romblon_current_seller', null);
+  let currentDriver = store.get('romblon_current_driver', null);
+  let pendingAddToCartProduct = null;
+  let chatStarted = false;
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  let PRODUCTS = store.get('romblon_products', []);
+  if (!PRODUCTS.length) {
+    PRODUCTS = [
+      { id: 'p1', name: 'Hand-carved marble mortar & pestle', price: 650, icon: '🪨', shop: 'Romblon Marble Works', desc: 'Solid polished white marble kitchen set.', photo: '' },
+      { id: 'p2', name: 'Marble nameplate desk piece', price: 480, icon: '🏷️', shop: 'Romblon Marble Works', desc: 'Custom engraved island marble souvenir.', photo: '' },
+      { id: 'p3', name: 'Romblon island tote bag', price: 320, icon: '👜', shop: 'Odiongan Crafts', desc: 'Canvas tote celebrating the three islands.', photo: '' },
+      { id: 'p4', name: 'Wild Sibuyan honey (350ml)', price: 390, icon: '🍯', shop: 'Sibuyan Harvest', desc: 'Raw forest honey from Mt. Guiting-Guiting foothills.', photo: '' },
+      { id: 'p5', name: 'Marble coaster set (4 pcs)', price: 420, icon: '⚪', shop: 'Marble Capital Gallery', desc: 'Smooth natural veined marble coasters.', photo: '' },
+      { id: 'p6', name: 'Tablea cacao tablets', price: 220, icon: '🍫', shop: 'Tablas Treats', desc: 'Locally roasted dark cacao tablea.', photo: '' }
+    ];
+    store.set('romblon_products', PRODUCTS);
+  }
+  let drivers = store.get('romblon_drivers', []);
+
+  async function postToApi(payload) {
+    if (!CFG.ENDPOINT) return false;
+    await fetch(CFG.ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) });
+    return true;
+  }
+
+  /* ============ AUDIT LOG ============ */
+  async function logAudit(action, data) {
+    const entry = {
+      timestamp: new Date().toISOString(),
+      action,
+      actor: (currentCustomer && currentCustomer.email) || currentSeller || (currentDriver && currentDriver.email) || 'Guest',
+      data
+    };
+    const logs = store.get('romblon_audit_logs', []);
+    logs.unshift(entry);
+    store.set('romblon_audit_logs', logs.slice(0, 100));
+    try { await postToApi({ type: 'audit_log', ...entry }); } catch (err) {}
+    renderAuditLogs();
+  }
+
+  function renderAuditLogs() {
+    const box = document.getElementById('auditLogsList');
+    if (!box) return;
+    const logs = store.get('romblon_audit_logs', []);
+    const mine = currentSeller ? logs.filter(l => l.actor === currentSeller) : logs;
+    box.innerHTML = (mine.length ? mine : []).slice(0, 20).map(l =>
+      `<div class="log"><b>${esc(new Date(l.timestamp).toLocaleString())}</b> · ${esc(l.action)}</div>`).join('')
+      || '<p class="note">No activity recorded on this device yet.</p>';
+  }
+
+  /* ============ SHOP ============ */
+  function renderSellerFilter() {
+    const sel = document.getElementById('sellerFilter');
+    if (!sel) return;
+    const current = sel.value;
+    const shops = [...new Set(PRODUCTS.map(p => p.shop).filter(Boolean))].sort();
+    sel.innerHTML = `<option value="">All marketplaces &amp; sellers</option>` +
+      shops.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+    sel.value = shops.includes(current) ? current : '';
+  }
+
+  function renderShop() {
+    const filterVal = document.getElementById('sellerFilter')?.value || '';
+    const list = filterVal ? PRODUCTS.filter(p => p.shop === filterVal) : PRODUCTS;
+    document.getElementById('products').innerHTML = list.length ? list.map((p, idx) =>
+      `<div class="card">${p.photo
+        ? `<img src="${esc(p.photo)}" alt="" style="width:100%;height:110px;object-fit:cover;border-radius:10px">`
+        : `<div class="tag">${esc(p.icon || '🛍️')}</div>`}
+       <h3>${esc(p.name)}</h3>
+       ${p.shop ? `<p style="font-size:0.8rem;color:var(--green);font-weight:600">🏪 ${esc(p.shop)}</p>` : ''}
+       ${p.desc ? `<p>${esc(p.desc)}</p>` : ''}
+       <div class="price">${money(p.price)}</div>
+       <button type="button" class="btn ghost" onclick="promptAddToCart(${idx})">Add to cart</button></div>`
+    ).join('') : '<p class="note">No products yet. Verified sellers will appear here.</p>';
+  }
+
+  function promptAddToCart(index) {
+    if (!currentCustomer) {
+      pendingAddToCartProduct = index;
+      document.getElementById('customerModal').classList.add('open');
+    } else {
+      executeAddToCart(index);
+    }
+  }
+
+  function submitCustomerLogin() {
+    const name = document.getElementById('custName').value.trim();
+    const email = document.getElementById('custEmail').value.trim();
+    if (!name || !email) { alert('Please enter your name and email.'); return; }
+    currentCustomer = { name, email };
+    store.set('romblon_current_customer', currentCustomer);
+    document.getElementById('customerModal').classList.remove('open');
+    document.getElementById('custName').value = '';
+    document.getElementById('custEmail').value = '';
+    updateCartDisplay();
+    if (pendingAddToCartProduct !== null) {
+      executeAddToCart(pendingAddToCartProduct);
+      pendingAddToCartProduct = null;
+    }
+    if (pendingAgencyId) {
+      const id = pendingAgencyId;
+      pendingAgencyId = null;
+      openAgencyBooking(id);
+    }
+    renderClientBookings();
+    alert(`Welcome, ${name}! You are now signed in.`);
+  }
+
+  function closeCustomerModal() {
+    document.getElementById('customerModal').classList.remove('open');
+    pendingAddToCartProduct = null;
+    pendingAgencyId = null;
+  }
+
+  function executeAddToCart(index) {
+    const p = PRODUCTS[index];
+    if (!p) return;
+    cartItems.push(p);
+    store.set('romblon_cart', cartItems);
+    updateCartDisplay();
+    alert(`Added "${p.name}" to your cart (${cartItems.length} item${cartItems.length === 1 ? '' : 's'}).`);
+  }
+
+  function updateCartDisplay() {
+    const el = document.getElementById('cartCount');
+    if (!el) return;
+    const n = cartItems.length;
+    el.textContent = `Cart: ${n} item${n === 1 ? '' : 's'}${currentCustomer ? ' (' + currentCustomer.name + ')' : ''}`;
+  }
+
+  function openCartModal() {
+    const body = document.getElementById('cartModalBody');
+    if (!cartItems.length) {
+      body.innerHTML = '<p class="note">Your cart is empty.</p>';
+    } else {
+      const total = cartItems.reduce((sum, item) => sum + (Number(item.price) || 0), 0);
+      body.innerHTML = `
+        ${currentCustomer ? `<p style="font-size:0.85rem;color:var(--green);font-weight:600">Signed in as: ${esc(currentCustomer.name)} (${esc(currentCustomer.email)})</p>` : ''}
+        <ul style="list-style:none;padding:0;margin:0 0 14px 0">
+          ${cartItems.map((item, idx) => `
+            <li style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)">
+              <span>${esc(item.icon || '🛍️')} ${esc(item.name)} – <b>${money(item.price)}</b></span>
+              <button type="button" class="btn ghost sm" onclick="removeFromCart(${idx})">Remove</button>
+            </li>`).join('')}
+        </ul>
+        <div style="font-weight:700;font-size:1.1rem;margin-bottom:14px">Total: ${money(total)}</div>
+        <button type="button" class="btn" onclick="checkoutCart()">Proceed to checkout</button>
+        ${currentCustomer ? `<button type="button" class="btn ghost sm" style="margin-top:8px" onclick="customerLogout()">Sign out</button>` : ''}`;
+    }
+    document.getElementById('cartModal').classList.add('open');
+  }
+
+  function closeCartModal() { document.getElementById('cartModal').classList.remove('open'); }
+  function removeFromCart(index) {
+    cartItems.splice(index, 1);
+    store.set('romblon_cart', cartItems);
+    updateCartDisplay();
+    openCartModal();
+  }
+  function customerLogout() {
+    currentCustomer = null;
+    localStorage.removeItem('romblon_current_customer');
+    updateCartDisplay();
+    closeCartModal();
+    renderClientBookings();
+    alert('Signed out.');
+  }
+  async function checkoutCart() {
+    if (!cartItems.length) return;
+    if (!currentCustomer) { alert('Please sign in before checkout.'); document.getElementById('customerModal').classList.add('open'); return; }
+    const orders = store.get('romblon_orders', []);
+    const total = cartItems.reduce((sum, item) => sum + (Number(item.price) || 0), 0);
+    orders.push({ id: 'ORD-' + Date.now(), date: new Date().toISOString(), customer: currentCustomer.name, items: cartItems, total });
+    store.set('romblon_orders', orders);
+    await logAudit('CHECKOUT', { items: cartItems.length, total });
+    alert(`Thank you, ${currentCustomer.name}! We received your order of ${cartItems.length} item(s). Payment instructions will follow.`);
+    cartItems = [];
+    store.set('romblon_cart', cartItems);
+    updateCartDisplay();
+    closeCartModal();
+    updateAnalytics();
+  }
+
+  /* ============ SELLER REGISTRATION & PORTAL ============ */
+  function toggleSeller() {
+    const form = document.getElementById('sellForm');
+    const show = form.style.display === 'none';
+    form.style.display = show ? 'block' : 'none';
+    document.getElementById('sellBtn').textContent = show ? 'Close' : '＋ Register & add a product';
+    if (show) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  async function submitProduct() {
+    const v = id => document.getElementById(id).value.trim();
+    const msg = document.getElementById('sMsg');
+    if (['sName', 'sShop', 'sPermit', 'sEmail', 'sProduct', 'sPrice'].some(id => !v(id))) { alert('Please complete all required fields (marked *).'); return; }
+    if (!document.getElementById('sConfirm').checked) { alert('Please confirm the seller declaration.'); return; }
+    const product = { id: 'p_' + Date.now(), name: v('sProduct'), price: Number(v('sPrice')) || 0, shop: v('sShop'), email: v('sEmail'), icon: '🛍️', desc: v('sDesc'), photo: v('sPhoto'), pendingSync: true };
+    try {
+      await postToApi({ type: 'product_listing', status: 'pending', ...product });
+      PRODUCTS.push(product);
+      store.set('romblon_products', PRODUCTS);
+      renderSellerFilter();
+      renderShop();
+      msg.textContent = `Thank you! ${product.name} was submitted for verification.`;
+      msg.style.display = 'block';
+      document.getElementById('sellForm').reset();
+    } catch (err) {
+      msg.textContent = 'Could not reach the server. Please try again.';
+      msg.style.display = 'block';
+    }
+  }
+  function toggleSellerLogin() {
+    const form = document.getElementById('sellerLoginForm');
+    const show = form.style.display === 'none';
+    form.style.display = show ? 'block' : 'none';
+    document.getElementById('sellerLoginToggleBtn').textContent = show ? 'Close' : '🔒 Seller Login';
+  }
+  async function loginSeller() {
+    const input = document.getElementById('loginShop').value.trim().toLowerCase();
+    const msg = document.getElementById('loginMsg');
+    const found = PRODUCTS.find(p => (p.shop || '').toLowerCase() === input || (p.email || '').toLowerCase() === input);
+    if (!found) { msg.textContent = 'No registered shop found.'; msg.style.display = 'block'; return; }
+    currentSeller = found.shop;
+    store.set('romblon_current_seller', currentSeller);
+    document.getElementById('loginShop').value = '';
+    msg.style.display = 'none';
+    updateSellerPortalUI();
+  }
+  async function logoutSeller() { currentSeller = null; localStorage.removeItem('romblon_current_seller'); updateSellerPortalUI(); }
+  function updateSellerPortalUI() {
+    const heading = document.getElementById('portalHeading');
+    if (!heading) return;
+    const desc = document.getElementById('portalDesc');
+    const toggleBtn = document.getElementById('sellerLoginToggleBtn');
+    const dash = document.getElementById('sellerDashboard');
+    document.getElementById('sellerLoginForm').style.display = 'none';
+    if (currentSeller) {
+      heading.textContent = `Welcome back, ${currentSeller}!`;
+      desc.textContent = 'You are logged in to manage your marketplace.';
+      toggleBtn.style.display = 'none';
+      dash.style.display = 'block';
+      document.getElementById('dashShopTitle').textContent = `Marketplace: ${currentSeller}`;
+      renderDashProducts(); updateAnalytics(); renderAuditLogs();
+    } else {
+      heading.textContent = 'Registered Seller Login';
+      desc.textContent = 'Log in with your shop name or registered email to edit your marketplace items.';
+      toggleBtn.style.display = 'inline-block';
+      toggleBtn.textContent = '🔒 Seller Login';
+      dash.style.display = 'none';
+    }
+  }
+  function sellerProducts() { return currentSeller ? PRODUCTS.map((p, idx) => ({ p, idx })).filter(x => (x.p.shop || '').toLowerCase() === currentSeller.toLowerCase()) : []; }
+  function updateAnalytics() {
+    if (!currentSeller) return;
+    const orders = store.get('romblon_orders', []);
+    let rev = 0, cnt = 0;
+    orders.forEach(o => { let h = false; (o.items || []).forEach(it => { if ((it.shop || '').toLowerCase() === currentSeller.toLowerCase()) { rev += Number(it.price) || 0; h = true; } }); if (h) cnt++; });
+    document.getElementById('analyticsRevenue').textContent = money(rev);
+    document.getElementById('analyticsOrders').textContent = cnt;
+    document.getElementById('analyticsProductsCount').textContent = sellerProducts().length;
+  }
+  function renderDashProducts() {
+    const mine = sellerProducts();
+    document.getElementById('dashProducts').innerHTML = mine.length ? mine.map(({ p, idx }) => `
+      <div class="card" style="margin-bottom:10px">
+        <label>Product name</label><input id="edit_name_${idx}" value="${esc(p.name)}">
+        <label>Price (PHP)</label><input id="edit_price_${idx}" type="number" min="0" value="${esc(p.price)}">
+        <label>Photo URL</label><input id="edit_photo_${idx}" value="${esc(p.photo || '')}">
+        <label>Description</label><textarea id="edit_desc_${idx}" rows="2">${esc(p.desc || '')}</textarea>
+        <div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn sm" onclick="saveProductEdit(${idx})">Save changes</button><button type="button" class="btn ghost sm" onclick="deleteProduct(${idx})">Delete</button></div>
+      </div>`).join('') : '<p class="note">You have no products listed yet.</p>';
+  }
+  async function saveProductEdit(idx) {
+    const p = PRODUCTS[idx];
+    if (!p) return;
+    p.name = document.getElementById(`edit_name_${idx}`).value.trim();
+    p.price = parseFloat(document.getElementById(`edit_price_${idx}`).value) || 0;
+    p.photo = document.getElementById(`edit_photo_${idx}`).value.trim();
+    p.desc = document.getElementById(`edit_desc_${idx}`).value.trim();
+    store.set('romblon_products', PRODUCTS);
+    renderShop(); renderDashProducts(); updateAnalytics(); alert('Product updated.');
+  }
+  async function deleteProduct(idx) {
+    if (!confirm('Delete this product?')) return;
+    PRODUCTS.splice(idx, 1); store.set('romblon_products', PRODUCTS);
+    renderSellerFilter(); renderShop(); renderDashProducts(); updateAnalytics();
+  }
+  async function addDashProduct() {
+    const name = document.getElementById('newProdName').value.trim();
+    const price = parseFloat(document.getElementById('newProdPrice').value);
+    if (!name || isNaN(price)) { alert('Please enter a product name and price.'); return; }
+    PRODUCTS.push({ id: 'p_' + Date.now(), name, price, shop: currentSeller, icon: '🛍️', desc: document.getElementById('newProdDesc').value.trim(), photo: document.getElementById('newProdPhoto').value.trim(), pendingSync: true });
+    store.set('romblon_products', PRODUCTS);
+    ['newProdName', 'newProdPrice', 'newProdPhoto', 'newProdDesc'].forEach(id => document.getElementById(id).value = '');
+    renderSellerFilter(); renderShop(); renderDashProducts(); updateAnalytics(); alert('New product added.');
+  }
+
+  /* ============ TOURS ============ */
+  function renderTours() {
+    document.getElementById('tours').innerHTML = TOURS.map(t =>
+      `<div class="tour"><h3>${t.icon} ${esc(t.id)}</h3><p>${esc(t.desc)}</p>
+       <div class="addr">📍 ${esc(t.address)}</div>
+       <div class="row"><span class="price">${money(CFG.RATES[t.rate])} per person</span>
+       <div style="display:flex;gap:8px">
+         <button type="button" class="btn ghost sm" onclick="openMap(${placeIndex(t)})">Map &amp; fare</button>
+         <button type="button" class="btn sm" onclick="bookTour('${esc(t.id)}')">Book</button>
+       </div></div></div>`
+    ).join('');
+  }
+  function renderInterests() {
+    document.getElementById('interests').innerHTML = TOURS.map(t =>
+      `<label><input type="checkbox" value="${esc(t.id)}" onchange="updateEstimate()"> ${esc(t.id)}</label>`).join('');
+    document.getElementById('pickup').innerHTML = CFG.PICKUPS.map(p => `<option>${esc(p)}</option>`).join('');
+  }
+  function bookTour(id) {
+    const box = [...document.querySelectorAll('#interests input')].find(i => i.value === id);
+    if (box) { box.checked = true; updateEstimate(); }
+    scrollToForm();
+  }
+
+  /* ============ SAMPLE ITINERARIES ============ */
+  const ITINERARIES = {
+    3: {
+      title: '3-Day Romblon Island Highlights',
+      days: [
+        { day: 1, title: 'Marble Town & Sunset', stops: ['Arrive at Romblon Port', 'Marble Shopping Center & workshop tour', 'Fort San Andres sunset view'] },
+        { day: 2, title: 'Beaches & Coves', stops: ['Bonbon Beach sandbar morning walk', 'Tiamban Beach swimming', 'Seafood dinner in town'] },
+        { day: 3, title: 'Heritage & Departure', stops: ['St. Joseph Cathedral', 'Buy marble souvenirs', 'Return ferry departure'] }
+      ]
+    },
+    4: {
+      title: '4-Day Three Islands Escape',
+      days: [
+        { day: 1, title: 'Tablas Island', stops: ['Poctoy Port or Tugdan Airport arrival', 'Looc Fish Sanctuary snorkeling', 'Sunset in Odiongan'] },
+        { day: 2, title: 'Romblon Island', stops: ['Ferry to Romblon Town', 'Bonbon Beach & Fort San Andres', 'Marble carving tour'] },
+        { day: 3, title: 'Sibuyan Island', stops: ['Morning boat to Sibuyan', 'Cresta de Gallo island hopping', 'Overnight in Magdiwang'] },
+        { day: 4, title: 'Mt. Guiting-Guiting & Departure', stops: ['Lambingan Falls morning dip', 'Souvenir shopping', 'Afternoon ferry back'] }
+      ]
+    }
+  };
+  function renderItinerary(n) {
+    const it = ITINERARIES[n]; if (!it) return;
+    document.getElementById('itinBody').innerHTML = `
+      <div class="tour"><h3>🗺️ ${esc(it.title)}</h3>
+        ${it.days.map(d => `<div style="margin-top:10px"><b style="color:var(--green)">Day ${d.day}: ${esc(d.title)}</b>
+          <ul style="margin:6px 0 0 18px;padding:0;font-size:.88rem;color:var(--muted);line-height:1.6">${d.stops.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>`).join('')}
+        <div class="row" style="margin-top:12px">
+          <button type="button" class="btn sm" onclick="document.getElementById('bookForm').scrollIntoView({behavior:'smooth'})">Book this itinerary</button>
+          <button type="button" class="btn ghost sm" onclick="openMap(${placeIndex(TOURS[0])})">View on map</button>
+        </div></div>`;
+  }
+
+  /* ============ STAY ============ */
+  function renderAreaFilter() {
+    const areas = [...new Set(HOTELS.map(h => h.area))].sort();
+    document.getElementById('areaFilter').innerHTML = `<option value="">All areas</option>` + areas.map(a => `<option>${esc(a)}</option>`).join('');
+  }
+  function renderHotels() {
+    const area = document.getElementById('areaFilter').value;
+    const sort = document.getElementById('sortBy').value;
+    let list = HOTELS.filter(h => !area || h.area === area);
+    if (sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+    if (sort === 'low') list.sort((a, b) => a.price - b.price);
+    if (sort === 'high') list.sort((a, b) => b.price - a.price);
+    document.getElementById('hotels').innerHTML = list.length ? list.map(h => `
+      <div class="hotel"><div class="hotel-img">${h.icon}</div><div class="hotel-body">
+        <div class="stars">${'★'.repeat(h.stars)}</div><h3>${esc(h.name)}</h3>
+        <div class="area">📍 ${esc(h.address)}</div>
+        ${h.reviews ? `<div><span class="score">${h.rating.toFixed(1)}</span><span class="score-l">${h.rating >= 8.5 ? 'Excellent' : 'Good'} · ${h.reviews} reviews</span></div>` : '<div class="score-l">New listing · rating pending</div>'}
+        <p class="note">${esc(h.desc)}</p>
+        <div style="margin-top:8px">${h.tags.map(t => `<span class="pill ${t.startsWith('Free cancellation') ? 'good' : ''}">${esc(t)}</span>`).join('')}</div>
+        <div class="row"><div><div class="price">${money(h.price)} <span class="est-tag">/ night</span></div><div class="est-tag">Estimated price</div></div>
+          <div style="display:flex;gap:8px"><button type="button" class="btn ghost sm" onclick="openMap(${placeIndex(h)})">Map &amp; fare</button><button type="button" class="btn sm" onclick="bookHotel('${h.id}')">Book</button></div>
+        </div></div></div>`).join('') : `<p class="note">No hotels in this area yet.</p>`;
+  }
+  function bookHotel(id) {
+    document.getElementById('hotel').value = id;
+    if (!parseInt(document.getElementById('nights').value, 10)) document.getElementById('nights').value = Math.max(1, (parseInt(document.getElementById('days').value, 10) || 1) - 1);
+    updateEstimate(); scrollToForm();
+  }
+  function renderHotelSelect() {
+    document.getElementById('hotel').innerHTML = `<option value="">No hotel (I will arrange my own)</option>` + HOTELS.map(h => `<option value="${h.id}">${esc(h.name)} (${esc(h.area)}) · ${money(h.price)}/night</option>`).join('');
+  }
+  function toggleRegister() {
+    const f = document.getElementById('regForm'), show = f.style.display === 'none';
+    f.style.display = show ? 'block' : 'none';
+    document.getElementById('addHotelBtn').textContent = show ? 'Close' : '＋ Add your hotel';
+  }
+  async function submitHotelRegistration() {
+    const v = id => document.getElementById(id).value.trim(), msg = document.getElementById('regMsg');
+    if (['rOwner', 'rHotel', 'rAddress', 'rTown', 'rPermit', 'rEmail'].some(id => !v(id))) { alert('Please complete all required fields.'); return; }
+    if (!document.getElementById('rConfirm').checked) { alert('Please confirm ownership.'); return; }
+    msg.textContent = `Thank you! ${v('rHotel')} is submitted for verification.`; msg.style.display = 'block';
+    document.getElementById('regForm').reset();
+  }
+
+  /* ============ RIDE, MAP & ESTIMATE ============ */
+  function renderRideDest() {
+    document.getElementById('rDest').innerHTML = PLACES.map((p, i) => `<option value="${i}">${esc(p.name)} (${p.type})</option>`).join('');
+    document.getElementById('rDate').min = new Date().toISOString().slice(0, 10);
+  }
+  function recommendVehicle(pax) {
+    const fit = CFG.FLEET.find(f => pax >= f.min && pax <= f.max);
+    if (fit) return { label: fit.label, daily: fit.daily };
+    const big = CFG.FLEET[CFG.FLEET.length - 1], n = Math.ceil(pax / big.max);
+    return { label: `${n} x ${big.label}`, daily: big.daily * n };
+  }
+  function fareFor(km) {
+    const k = Math.max(0.5, km);
+    return { trike: Math.ceil(k / CFG.FARE.trike.perBlockKm) * CFG.FARE.trike.pesos, jeep: Math.ceil(k / CFG.FARE.jeep.perBlockKm) * CFG.FARE.jeep.pesos };
+  }
+  function rideQuote() {
+    const pax = Math.max(1, parseInt(document.getElementById('rPax').value, 10) || 1);
+    const dest = PLACES[parseInt(document.getElementById('rDest').value, 10)] || PLACES[0];
+    const km = dest.ref.km, type = document.getElementById('rType').value, legs = document.getElementById('rTrip').value === 'round' ? 2 : 1;
+    const lines = type === 'private' ? [[`${recommendVehicle(pax).label}, door to door (day hire)`, recommendVehicle(pax).daily]] : [[`${type === 'trike' ? 'Trike' : 'Jeepney'}: ${pax} pax × ${legs} way(s), about ${km} km`, (type === 'trike' ? fareFor(km).trike : fareFor(km).jeep) * pax * legs]];
+    return { lines, total: lines.reduce((s, l) => s + l[1], 0), pax, legs, km, type, dest };
+  }
+  function updateRide() {
+    const q = rideQuote();
+    document.getElementById('rideLines').innerHTML = q.lines.map(l => `<li><span>${esc(l[0])}</span><span>${money(l[1])}</span></li>`).join('');
+    document.getElementById('rideTotal').textContent = `Total: ${money(q.total)}`;
+  }
+  async function submitRide() {
+    const v = id => document.getElementById(id).value.trim(), msg = document.getElementById('rideMsg');
+    if (['rName', 'rPhone2', 'rPickupAddr', 'rDate', 'rTime'].some(id => !v(id))) { alert('Please complete all required fields.'); return; }
+    const q = rideQuote(), ref = 'ROM-' + Date.now().toString(36).toUpperCase();
+    const rides = store.get('romblon_rides', []);
+    rides.unshift({ reference: ref, name: v('rName'), phone: v('rPhone2'), pickup: v('rPickupAddr'), destination: q.dest.name, date: v('rDate'), time: v('rTime'), rideType: q.type, estimate: q.total, status: 'Pending' });
+    store.set('romblon_rides', rides);
+    msg.textContent = `Ride reserved. Your reference is ${ref}.`; msg.style.display = 'block';
+    document.getElementById('rideForm').reset(); document.getElementById('rPax').value = 1; updateRide();
+  }
+  function toggleDriverReg() { document.getElementById('driverRegForm').style.display = document.getElementById('driverRegForm').style.display === 'none' ? 'block' : 'none'; document.getElementById('driverLoginForm').style.display = 'none'; }
+  function toggleDriverLogin() { document.getElementById('driverLoginForm').style.display = document.getElementById('driverLoginForm').style.display === 'none' ? 'block' : 'none'; document.getElementById('driverRegForm').style.display = 'none'; }
+  function submitDriverReg() {
+    const v = id => document.getElementById(id).value.trim();
+    if (['dName', 'dPhone', 'dEmail', 'dVehicle', 'dPlate', 'dLicense'].some(id => !v(id))) { alert('Complete all fields.'); return; }
+    const d = { name: v('dName'), phone: v('dPhone'), email: v('dEmail').toLowerCase(), vehicle: v('dVehicle'), plate: v('dPlate') };
+    drivers.push(d); store.set('romblon_drivers', drivers); currentDriver = d; store.set('romblon_current_driver', d);
+    document.getElementById('dMsg').textContent = `Registered ${d.name}.`; document.getElementById('dMsg').style.display = 'block'; updateDriverPortalUI();
+  }
+  function loginDriver() {
+    const q = document.getElementById('dLoginQuery').value.trim().toLowerCase();
+    const f = drivers.find(d => d.email === q || d.phone === q);
+    if (!f) { document.getElementById('dLoginMsg').textContent = 'Driver not found.'; document.getElementById('dLoginMsg').style.display = 'block'; return; }
+    currentDriver = f; store.set('romblon_current_driver', f); updateDriverPortalUI();
+  }
+  function logoutDriver() { currentDriver = null; localStorage.removeItem('romblon_current_driver'); updateDriverPortalUI(); }
+  function updateDriverPortalUI() {
+    const dash = document.getElementById('driverDashboard');
+    if (currentDriver) {
+      document.getElementById('driverActionBtns').style.display = 'none'; dash.style.display = 'block';
+      document.getElementById('driverDashTitle').textContent = `Welcome, ${currentDriver.name}`;
+      const rides = store.get('romblon_rides', []);
+      document.getElementById('driverRideRequests').innerHTML = rides.length ? rides.map((r, i) => `<div class="card"><h3>${esc(r.destination)}</h3><p>${esc(r.name)} · ${esc(r.pickup)} · ${esc(r.date)}</p><div class="row"><span class="price">${money(r.estimate)}</span>${r.status === 'Pending' ? `<button type="button" class="btn sm" onclick="acceptRide(${i})">Accept</button>` : `<span class="note">${esc(r.status)}</span>`}</div></div>`).join('') : '<p class="note">No requests.</p>';
+    } else { document.getElementById('driverActionBtns').style.display = 'flex'; dash.style.display = 'none'; }
+  }
+  function acceptRide(i) { const rides = store.get('romblon_rides', []); rides[i].status = 'Accepted'; store.set('romblon_rides', rides); updateDriverPortalUI(); }
+
+  function renderPlaceSelect() { document.getElementById('placeSelect').innerHTML = PLACES.map((p, i) => `<option value="${i}">${esc(p.name)} (${p.type})</option>`).join(''); }
+  function openMap(index) { document.getElementById('placeSelect').value = index; document.getElementById('kmOverride').value = ''; showTab('map'); renderMapPlace(); }
+  function renderMapPlace() {
+    const p = PLACES[parseInt(document.getElementById('placeSelect').value, 10)] || PLACES[0], ref = p.ref;
+    const ov = parseFloat(document.getElementById('kmOverride').value), km = !isNaN(ov) && ov >= 0 ? ov : ref.km, fare = fareFor(km), q = encodeURIComponent(ref.q);
+    document.getElementById('mapFrame').src = `https://www.google.com/maps?q=${q}&output=embed`;
+    document.getElementById('mapLink').href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+    document.getElementById('mapName').textContent = p.name;
+    document.getElementById('mapAddr').textContent = `📍 ${ref.address}`;
+    document.getElementById('mapKm').textContent = `About ${km} km from Romblon Town center${isNaN(ov) ? ' (estimated)' : ' (your figure)'}`;
+    document.getElementById('trikeFare').textContent = money(fare.trike);
+    document.getElementById('jeepFare').textContent = money(fare.jeep);
+    document.getElementById('fareNote').textContent = 'Trike: ₱30 per 3 km. Jeepney: ₱20 per 4 km. Actual fares may vary.';
+  }
+  function estimate() {
+    const pax = Math.max(1, parseInt(document.getElementById('pax').value, 10) || 1);
+    const days = Math.max(1, parseInt(document.getElementById('days').value, 10) || 1);
+    const nights = Math.max(0, parseInt(document.getElementById('nights').value, 10) || 0);
+    const hotel = HOTELS.find(h => h.id === document.getElementById('hotel').value);
+    const picked = [...document.querySelectorAll('#interests input:checked')].map(i => i.value);
+    const veh = recommendVehicle(pax);
+    const lines = [[`Private transfer: ${veh.label} x ${days} day(s)`, veh.daily * days], [`Local guide x ${days} day(s)`, CFG.RATES.guide * days], [`Permits/fees (${pax} pax)`, CFG.RATES.permits * pax]];
+    if (hotel && nights > 0) lines.push([`${hotel.name}: ${Math.ceil(pax / 2)} room(s) x ${nights} night(s)`, hotel.price * Math.ceil(pax / 2) * nights]);
+    TOURS.forEach(t => { if (picked.includes(t.id)) lines.push([`${t.id} (${pax} pax)`, CFG.RATES[t.rate] * pax]); });
+    return { lines, total: lines.reduce((s, l) => s + l[1], 0) };
+  }
+  function updateEstimate() {
+    const e = estimate();
+    document.getElementById('estLines').innerHTML = e.lines.map(l => `<li><span>${esc(l[0])}</span><span>${money(l[1])}</span></li>`).join('');
+    document.getElementById('estTotal').textContent = `Total: ${money(e.total)}`;
+  }
+  async function submitInquiry() {
+    const name = document.getElementById('name').value.trim(), email = document.getElementById('email').value.trim(), msg = document.getElementById('msg');
+    if (!name || !email) { alert('Please enter your name and email.'); return; }
+    msg.textContent = `Thank you, ${name}! A consultant will send your itinerary to ${email} within 24 hours.`; msg.style.display = 'block';
+  }
+  function scrollToForm() { showTab('park'); setTimeout(() => document.getElementById('start').scrollIntoView({ behavior: 'smooth', block: 'center' }), 50); }
+  function money(n) { return CFG.CURRENCY + ' ' + Number(n).toLocaleString('en-PH'); }
+
+  /* ============ SAFETY & FERRIES ============ */
+  let activeTyphoonAlert = store.get('romblon_active_typhoon', null);
+  function toggleSafetyBroadcast() { const f = document.getElementById('safetyBroadcastForm'); f.style.display = f.style.display === 'none' ? 'block' : 'none'; }
+  function sendTyphoonBroadcast() {
+    const name = document.getElementById('typhoonName').value.trim(), advice = document.getElementById('typhoonAdvice').value.trim();
+    if (!name || !advice) { alert('Enter typhoon name and advisory.'); return; }
+    activeTyphoonAlert = { title: `PAGASA Warning: ${name}`, desc: advice };
+    store.set('romblon_active_typhoon', activeTyphoonAlert); displayTyphoonBanner();
+  }
+  function displayTyphoonBanner() {
+    const b = document.getElementById('safetyAlertBanner'), st = document.getElementById('safetyStatus');
+    if (activeTyphoonAlert) { document.getElementById('alertTitle').textContent = activeTyphoonAlert.title; document.getElementById('alertDesc').textContent = activeTyphoonAlert.desc; b.style.display = 'block'; if (st) st.innerHTML = `<span style="color:#d32f2f">⚠️ ACTIVE ALERT</span>`; }
+    else { b.style.display = 'none'; }
+  }
+  let FERRIES = store.get('romblon_ferries', [
+    { vessel: 'Starlite Ferry', route: 'Batangas Port ⇄ Romblon Port', port: 'Romblon Port', type: 'Regular', time: '05:00 PM', days: 'Daily', fare: 950 },
+    { vessel: 'Montenegro Lines', route: 'Batangas Port ⇄ Poctoy Port (Odiongan)', port: 'Poctoy Port (Odiongan)', type: 'Regular', time: '04:00 PM', days: 'Daily', fare: 900 }
+  ]);
+  function toggleFerryReg() { const f = document.getElementById('ferryRegForm'); f.style.display = f.style.display === 'none' ? 'block' : 'none'; }
+  function submitFerrySchedule() {
+    const v = id => document.getElementById(id).value.trim();
+    if (['fVessel', 'fRoute', 'fTime', 'fDays', 'fFare'].some(id => !v(id))) { alert('Complete all fields.'); return; }
+    FERRIES.unshift({ vessel: v('fVessel'), route: v('fRoute'), port: v('fPort'), type: v('fSchedType'), time: v('fTime'), days: v('fDays'), fare: Number(v('fFare')) || 0 });
+    store.set('romblon_ferries', FERRIES); renderFerries();
+    document.getElementById('fMsg').textContent = 'Schedule added.'; document.getElementById('fMsg').style.display = 'block'; document.getElementById('ferryRegForm').reset();
+  }
+  function renderFerries() {
+    const tf = document.getElementById('ferryTypeFilter')?.value || '', pf = document.getElementById('portFilter')?.value || '';
+    const list = FERRIES.filter(f => (!tf || f.type === tf) && (!pf || f.port === pf));
+    document.getElementById('ferryList').innerHTML = list.length ? list.map(f => `<div class="tour" style="margin-bottom:12px"><div class="row"><h3>🚢 ${esc(f.vessel)}</h3><span class="pill good">${esc(f.type)}</span></div><p><b>Route:</b> ${esc(f.route)}</p><p><b>Port:</b> 📍 ${esc(f.port)}</p><p><b>Times:</b> ⏰ ${esc(f.time)}</p><p><b>Days:</b> ${esc(f.days)}</p><div class="row"><span class="price">${money(f.fare)}</span></div></div>`).join('') : '<p class="note">No ferry schedules found.</p>';
+  }
+
+  /* ============ CHAT ============ */
+  const CHAT_GREETING = "Hi! 👋 I can help with Romblon tours, itineraries, hotels, rides, ferries and travel agencies. What would you like to do?";
+  const CHAT_CHIPS = ['Tours', 'Itinerary', 'Fares', 'Ferries', 'Agencies', 'Book a trip'];
+  function toggleChat() { const p = document.getElementById('chatPanel'), o = !p.classList.contains('open'); p.classList.toggle('open', o); if (o && !chatStarted) { chatStarted = true; addBubble(CHAT_GREETING, 'bot'); document.getElementById('chatChips').innerHTML = CHAT_CHIPS.map(c => `<button type="button" data-q="${esc(c)}">${esc(c)}</button>`).join(''); } }
+  function addBubble(t, c) { const b = document.createElement('div'); b.className = 'bubble ' + c; b.textContent = t; const body = document.getElementById('chatBody'); body.appendChild(b); body.scrollTop = body.scrollHeight; }
+  function ask(t) {
+    if (!t.trim()) return; addBubble(t, 'me');
+    const s = t.toLowerCase();
+    const reply = s.includes('ferry') ? 'Check the Ferries tab for Batangas, Romblon Port, and Odiongan schedules.' : s.includes('tour') ? 'Explore Bonbon Beach, Cresta de Gallo, Marble Quarry, and Mt. Guiting-Guiting in the Tours tab.' : s.includes('itinerar') ? 'View our 3-day and 4-day Romblon routes in the Tours tab.' : 'Open the Tours, Stay, Ride, or Agencies tab to plan your Romblon trip!';
+    setTimeout(() => addBubble(reply, 'bot'), 250);
+  }
+  document.getElementById('chatForm').addEventListener('submit', e => { e.preventDefault(); const i = document.getElementById('chatInput'); ask(i.value); i.value = ''; });
+  document.getElementById('chatChips').addEventListener('click', e => { if (e.target.dataset.q) ask(e.target.dataset.q); });
+
+  /* ============ SITE SEARCH ============ */
+  let SEARCH_HITS = [];
+  function toggleSearch() { const b = document.getElementById('searchBox'); b.style.display = b.style.display === 'block' ? 'none' : 'block'; }
+  function closeSearch() { document.getElementById('searchBox').style.display = 'none'; document.getElementById('siteSearch').value = ''; document.getElementById('searchResults').innerHTML = ''; }
+  function runSiteSearch() {
+    const q = document.getElementById('siteSearch').value.trim().toLowerCase(), out = document.getElementById('searchResults');
+    if (!q) { out.innerHTML = ''; return; }
+    const hits = [];
+    TOURS.forEach(t => { if ((t.id + t.desc + t.address).toLowerCase().includes(q)) hits.push({ label: `${t.icon} ${t.id}`, sub: 'Tour', go: () => openMap(placeIndex(t)) }); });
+    HOTELS.forEach(h => { if ((h.name + h.area + h.desc).toLowerCase().includes(q)) hits.push({ label: `${h.icon} ${h.name}`, sub: 'Hotel', go: () => openMap(placeIndex(h)) }); });
+    SEARCH_HITS = hits.slice(0, 12);
+    out.innerHTML = SEARCH_HITS.map((h, i) => `<button type="button" class="search-hit" onclick="SEARCH_HITS[${i}].go();closeSearch();">${esc(h.label)}<small>${esc(h.sub)}</small></button>`).join('') || '<p class="note">No matches.</p>';
+  }
+
+  /* ============ AGENCIES (LOCAL) ============ */
+  let AGENCIES = store.get('romblon_agencies', []), AG_BOOKINGS = store.get('romblon_agency_bookings', []), currentAgency = store.get('romblon_current_agency', null), pendingAgencyId = null, bookingAgencyId = null;
+  function renderAgencies() {
+    document.getElementById('agencyList').innerHTML = AGENCIES.length ? AGENCIES.map(a => `<div class="tour"><h3>🧳 ${esc(a.name)}</h3><p>${esc(a.desc || 'Travel and tour services in Romblon.')}</p><button type="button" class="btn sm" onclick="openAgencyBooking('${esc(a.id)}')">Request booking</button></div>`).join('') : '<p class="note">No agencies yet. Agency owners can register below.</p>';
+  }
+  function openAgencyBooking(id) {
+    if (!currentCustomer) { pendingAgencyId = id; document.getElementById('customerModal').classList.add('open'); return; }
+    bookingAgencyId = id; document.getElementById('agencyBookForm').style.display = 'block';
+  }
+  function submitAgencyBooking() {
+    const a = AGENCIES.find(x => x.id === bookingAgencyId); if (!a || !currentCustomer) return;
+    AG_BOOKINGS.unshift({ id: 'AB-' + Date.now().toString(36).toUpperCase(), agencyId: a.id, agencyName: a.name, client: currentCustomer, date: document.getElementById('abDate').value, pax: document.getElementById('abPax').value, status: 'Pending' });
+    store.set('romblon_agency_bookings', AG_BOOKINGS); renderClientBookings();
+    document.getElementById('abMsg').textContent = 'Request sent!'; document.getElementById('abMsg').style.display = 'block';
+  }
+  function renderClientBookings() {
+    const box = document.getElementById('clientBookings');
+    if (!currentCustomer) { box.innerHTML = '<p class="note">Sign in when requesting a booking to see your bookings here.</p>'; return; }
+    const mine = AG_BOOKINGS.filter(b => b.client.email === currentCustomer.email);
+    box.innerHTML = mine.map(b => `<div class="card"><h3>${esc(b.agencyName)}</h3><p>${esc(b.date)} · ${b.pax} pax · ${esc(b.status)}</p></div>`).join('') || '<p class="note">No agency bookings yet.</p>';
+  }
+  function toggleAgencyReg() { document.getElementById('agencyRegForm').style.display = document.getElementById('agencyRegForm').style.display === 'none' ? 'block' : 'none'; }
+  function toggleAgencyLogin() { document.getElementById('agencyLoginForm').style.display = document.getElementById('agencyLoginForm').style.display === 'none' ? 'block' : 'none'; }
+  function submitAgencyReg() {
+    const name = document.getElementById('agName').value.trim(), email = document.getElementById('agEmail').value.trim().toLowerCase();
+    if (!name || !email) { alert('Enter agency name and email.'); return; }
+    AGENCIES.push({ id: 'AG-' + Date.now().toString(36).toUpperCase(), name, email, desc: document.getElementById('agDesc').value.trim() });
+    store.set('romblon_agencies', AGENCIES); renderAgencies();
+    document.getElementById('agMsg').textContent = 'Agency registered.'; document.getElementById('agMsg').style.display = 'block';
+  }
+  function loginAgency() { const q = document.getElementById('agLoginQ').value.trim().toLowerCase(), a = AGENCIES.find(x => x.email === q); if (a) { currentAgency = a.id; document.getElementById('agencyDashboard').style.display = 'block'; document.getElementById('agDashTitle').textContent = a.name; } }
+  function logoutAgency() { currentAgency = null; document.getElementById('agencyDashboard').style.display = 'none'; }
+
+  /* ============ LEGAL & INIT ============ */
+  function openLegal(type) {
+    document.getElementById('legalTitle').textContent = type === 'terms' ? 'Terms and Conditions' : 'Privacy Policy';
+    document.getElementById('legalBody').innerHTML = type === 'terms' ? '<p>All bookings are requests until confirmed. Prices are estimates.</p>' : '<p>Your details are processed under the Data Privacy Act of 2012 (RA 10173).</p>';
+    document.getElementById('legalModal').classList.add('open');
+  }
+  function closeLegal() { document.getElementById('legalModal').classList.remove('open'); }
+  document.getElementById('footPhone').textContent = CFG.CONTACT_PHONE;
+  document.getElementById('footPhone').href = 'tel:' + CFG.CONTACT_PHONE.replace(/[^+\d]/g, '');
+  document.getElementById('footEmail').textContent = CFG.CONTACT_EMAIL;
+  document.getElementById('footEmail').href = 'mailto:' + CFG.CONTACT_EMAIL;
+  document.getElementById('footYear').textContent = new Date().getFullYear();
+
+  /* Burger menu */
+  (function(){
+    var links = document.getElementById('drawerLinks'), burger = document.getElementById('burgerBtn');
+    document.querySelectorAll('nav button[data-tab]').forEach(function(src){
+      var b = document.createElement('button'); b.type = 'button'; b.dataset.tab = src.dataset.tab; b.textContent = src.textContent.trim();
+      if (src.classList.contains('on')) b.classList.add('on');
+      b.addEventListener('click', function(){ showTab(b.dataset.tab); }); links.appendChild(b);
+    });
+    window.toggleMenu = function(force){
+      var open = typeof force === 'boolean' ? force : !document.body.classList.contains('menu-open');
+      document.body.classList.toggle('menu-open', open);
+      burger.setAttribute('aria-expanded', String(open));
+    };
+    var orig = window.showTab;
+    window.showTab = function(tab){
+      orig.apply(this, arguments);
+      links.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.dataset.tab === tab); });
+      toggleMenu(false);
+    };
+  })();
+
+  renderTours(); renderInterests(); renderAreaFilter(); renderHotelSelect(); renderHotels();
+  renderPlaceSelect(); renderRideDest(); updateRide(); renderMapPlace(); updateEstimate();
+  updateCartDisplay(); renderShop(); renderSellerFilter(); updateSellerPortalUI();
+  updateDriverPortalUI(); displayTyphoonBanner(); renderItinerary(3); renderFerries();
+  renderAgencies(); renderClientBookings();
+</script>
+</body>
+</html>
